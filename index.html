@@ -778,6 +778,43 @@
     .card-btn.primary:hover { background: rgba(192,98,42,.15); }
 
     /* ============================================================
+       ─── RESEARCH (ORCID) ───────────────────────────────────────
+    ============================================================ */
+    .orcid-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin: -12px 0 22px;
+      font-family: var(--font-body);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 20px;
+    }
+    .orcid-status a { color: var(--accent); text-decoration: none; }
+    .orcid-status a:hover { text-decoration: underline; }
+    .orcid-spinner {
+      width: 12px; height: 12px;
+      border: 2px solid var(--border2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: orcidSpin .8s linear infinite;
+    }
+    @keyframes orcidSpin { to { transform: rotate(360deg); } }
+    .card-journal {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      font-family: var(--font-body);
+      line-height: 1.45;
+    }
+    .card-authors {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
        ─── DASHBOARD ──────────────────────────────────────────────
     ============================================================ */
     .chart-row {
@@ -1103,8 +1140,9 @@
           <div class="stat-label">Dashboards</div>
         </div>
         <div class="stat-cell">
-          <div class="stat-value">1</div>
-          <div class="stat-label">Publication</div>
+          <!-- Updated automatically from ORCID -->
+          <div class="stat-value" id="stat-publications">1</div>
+          <div class="stat-label" id="stat-publications-label">Publication</div>
         </div>
         <div class="stat-cell">
           <div class="stat-value">3+</div>
@@ -1701,12 +1739,14 @@
 
     <!-- ══════════════════════════════════════════════════════════
          RESEARCH PAGE
+         Publications are loaded live from ORCID (see the
+         ORCID PUBLICATIONS LOADER script near the bottom).
     ══════════════════════════════════════════════════════════ -->
     <section id="page-research" class="page" aria-label="Research">
       <div class="page-header">
         <div class="page-tag">// research/publications</div>
         <h2 class="page-title">Research</h2>
-        <p class="page-subtitle">Peer-reviewed publications in public health, tropical diseases, and digital health.</p>
+        <p class="page-subtitle">Peer-reviewed publications in public health, tropical diseases, and digital health — synced from my ORCID record.</p>
       </div>
       <div class="page-body">
 
@@ -1715,11 +1755,14 @@
           <input class="search-input" type="search" placeholder="Search papers, keywords, journals…" oninput="filterResearch(this.value)" />
         </div>
 
+        <!-- ORCID sync status (filled in by script) -->
+        <div class="orcid-status" id="orcid-status"></div>
+
         <div class="card-grid" id="research-grid">
 
-          <!-- Paper 1: Otitis Research — published -->
-          <div class="card" data-keywords="otitis media bacteriology antimicrobial myanmar mandalay ENT">
-            <img src="images/otitis.png" alt="Otitis Research" class="card-thumb" />
+          <!-- Fallback card: shown only if ORCID can't be reached
+               and nothing is cached. Removed once ORCID loads. -->
+          <div class="card" data-fallback="true" data-keywords="otitis media bacteriology antimicrobial myanmar mandalay ENT">
             <div class="card-header">
               <div class="card-icon icon-green">📄</div>
               <span class="card-badge badge-live">Published</span>
@@ -1733,24 +1776,6 @@
             </div>
             <div class="card-actions">
               <a class="card-btn primary" href="https://ijmmtd.org/ahead/15289" target="_blank" rel="noopener noreferrer">↗ Read in Journal</a>
-            </div>
-          </div>
-
-          <!-- Placeholder: future research card -->
-          <div class="card" data-keywords="health informatics digital health telemedicine">
-            <div class="card-header">
-              <div class="card-icon icon-purple">📄</div>
-              <span class="card-badge badge-wip">In Progress</span>
-            </div>
-            <div class="card-title">Health Information Systems in Border &amp; Crisis Settings</div>
-            <div class="card-desc">Ongoing work from experience at Mae Tao Clinic and IDP camps — examining HIS implementation, data quality, and digital health interventions in low-resource environments.</div>
-            <div class="card-meta">
-              <span class="meta-tag">HIS</span>
-              <span class="meta-tag">Digital Health</span>
-              <span class="meta-tag">Crisis Settings</span>
-            </div>
-            <div class="card-actions">
-              <button class="card-btn primary" onclick="openModal('paper_his')">⊞ View Details</button>
             </div>
           </div>
 
@@ -2026,6 +2051,180 @@
       card.style.display = visible ? '' : 'none';
     });
   }
+</script>
+
+<!-- ============================================================
+     ORCID PUBLICATIONS LOADER
+     Pulls works from the ORCID public API (no key needed) and
+     renders them as cards in #research-grid.
+     - Cards marked data-manual="true" (e.g. "In Progress") are kept.
+     - Cards marked data-fallback="true" are shown only if ORCID
+       can't be reached and nothing is cached.
+============================================================ -->
+<script>
+(function () {
+  const ORCID_ID  = '0009-0000-8013-3468';
+  const API       = 'https://pub.orcid.org/v3.0/' + ORCID_ID;
+  const CACHE_KEY = 'orcid-works-' + ORCID_ID;
+  const CACHE_TTL = 1000 * 60 * 60 * 12; // 12 hours
+
+  /* ---- Helpers --------------------------------------------- */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const val = o => (o && typeof o === 'object' && 'value' in o) ? o.value : (o ?? '');
+
+  const prettyType = t => (t || 'work').toLowerCase().replace(/-/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase());
+
+  async function getJSON(url) {
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error('ORCID request failed: ' + res.status);
+    return res.json();
+  }
+
+  function setStatus(html) {
+    const el = document.getElementById('orcid-status');
+    if (el) el.innerHTML = html;
+  }
+
+  /* ---- Fetch & normalise ----------------------------------- */
+  async function fetchWorks() {
+    const summary = await getJSON(API + '/works');
+    const groups  = summary.group || [];
+
+    // One summary per group (ORCID groups duplicates of the same work)
+    const items = groups.map(g => {
+      const s   = (g['work-summary'] || [])[0] || {};
+      const ids = (s['external-ids'] || {})['external-id'] || [];
+      const doi = ids.find(i => (i['external-id-type'] || '').toLowerCase() === 'doi');
+      const d   = s['publication-date'] || {};
+      return {
+        putCode: s['put-code'],
+        title:   val((s.title || {}).title),
+        journal: val(s['journal-title']),
+        type:    s.type,
+        year:    val(d.year),
+        month:   val(d.month),
+        doi:     doi ? val(doi['external-id-value']) : '',
+        url:     doi ? (val(doi['external-id-url']) || 'https://doi.org/' + val(doi['external-id-value']))
+                     : val(s.url),
+        authors: [],
+        abstract: ''
+      };
+    });
+
+    // Bulk-fetch full records for authors + short description (max 100 per call)
+    const codes = items.map(i => i.putCode).filter(Boolean);
+    for (let i = 0; i < codes.length; i += 100) {
+      try {
+        const bulk = await getJSON(API + '/works/' + codes.slice(i, i + 100).join(','));
+        (bulk.bulk || []).forEach(b => {
+          const w = b.work; if (!w) return;
+          const item = items.find(x => x.putCode === w['put-code']); if (!item) return;
+          item.authors  = ((w.contributors || {}).contributor || [])
+                            .map(c => val(c['credit-name'])).filter(Boolean);
+          item.abstract = w['short-description'] || '';
+          if (!item.url) item.url = val(w.url);
+        });
+      } catch (e) { /* details are optional — summaries still render */ }
+    }
+
+    // Newest first
+    items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.month || 0) - (a.month || 0));
+    return items;
+  }
+
+  /* ---- Render ---------------------------------------------- */
+  function cardHTML(w) {
+    const authors = w.authors.length > 6
+      ? w.authors.slice(0, 6).join(', ') + ' et al.'
+      : w.authors.join(', ');
+    const desc = w.abstract
+      ? (w.abstract.length > 260 ? w.abstract.slice(0, 260).trim() + '…' : w.abstract)
+      : '';
+    const link = w.url || ('https://orcid.org/' + ORCID_ID);
+    const keywords = [w.title, w.journal, w.type, w.year, w.doi, authors].join(' ');
+
+    return `
+      <div class="card" data-source="orcid" data-keywords="${esc(keywords)}">
+        <div class="card-header">
+          <div class="card-icon icon-green">📄</div>
+          <span class="card-badge badge-live">${esc(w.year || 'Published')}</span>
+        </div>
+        <div class="card-title">${esc(w.title || 'Untitled work')}</div>
+        ${w.journal ? `<div class="card-journal">${esc(w.journal)}</div>` : ''}
+        ${authors   ? `<div class="card-authors">${esc(authors)}</div>` : ''}
+        <div class="card-desc">${esc(desc)}</div>
+        <div class="card-meta">
+          <span class="meta-tag">${esc(prettyType(w.type))}</span>
+          ${w.doi ? `<span class="meta-tag">DOI: ${esc(w.doi)}</span>` : ''}
+        </div>
+        <div class="card-actions">
+          <a class="card-btn primary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">
+            ↗ ${w.doi ? 'Read Paper' : 'View Work'}
+          </a>
+        </div>
+      </div>`;
+  }
+
+  function render(works) {
+    const grid = document.getElementById('research-grid');
+    if (!grid) return;
+
+    // If ORCID has no works yet, keep the fallback card visible
+    if (!works.length) return;
+
+    grid.querySelectorAll('[data-source="orcid"], [data-fallback="true"]').forEach(c => c.remove());
+    // ORCID works first, then manual cards (e.g. "In Progress")
+    grid.insertAdjacentHTML('afterbegin', works.map(cardHTML).join(''));
+
+    const count = document.getElementById('stat-publications');
+    if (count) count.textContent = works.length;
+    const label = document.getElementById('stat-publications-label');
+    if (label) label.textContent = works.length === 1 ? 'Publication' : 'Publications';
+
+    // Re-apply any search text already typed
+    const search = document.querySelector('#page-research .search-input');
+    if (search && search.value) filterResearch(search.value);
+  }
+
+  /* ---- Cache (optional, fails silently) -------------------- */
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function writeCache(works) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), works })); } catch (e) {}
+  }
+
+  /* ---- Run ------------------------------------------------- */
+  async function init() {
+    const profile = `<a href="https://orcid.org/${ORCID_ID}" target="_blank" rel="noopener noreferrer">ORCID ${ORCID_ID}</a>`;
+    const cached = readCache();
+
+    if (cached && cached.works) render(cached.works);
+    if (cached && Date.now() - cached.t < CACHE_TTL) {
+      setStatus(`Synced from ${profile}`);
+      return;
+    }
+
+    setStatus(`<span class="orcid-spinner"></span> Loading publications from ${profile}…`);
+    try {
+      const works = await fetchWorks();
+      writeCache(works);
+      render(works);
+      setStatus(`Synced from ${profile}`);
+    } catch (e) {
+      console.error(e);
+      setStatus(cached
+        ? `Showing saved copy — couldn’t reach ${profile} just now.`
+        : `Couldn’t reach ORCID right now — see the full list on ${profile}.`);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 
 </body>
