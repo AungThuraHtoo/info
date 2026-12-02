@@ -13,7 +13,7 @@
   ============================================================ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
     /* ============================================================
@@ -1019,6 +1019,217 @@
       .dashboard-top { grid-template-columns: 1fr; }
       .hero-headline { letter-spacing: -.5px; }
     }
+
+    /* ============================================================
+       ZÜRICH · KLEIN BLUE  (Swiss poster theme)
+       Everything below overrides the original warm theme.
+       To go back, delete this block and the hero wrapper divs.
+    ============================================================ */
+    :root {
+      --bg:           #ffffff;
+      --surface:      #ffffff;
+      --surface2:     #f2f2f2;
+      --border:       #000000;
+      --border2:      #000000;
+      --accent:       #002fa7;   /* Klein blue */
+      --accent-light: #e6ecf8;
+      --accent2:      #000000;
+      --accent3:      #6b6b6b;
+      --accent4:      #002fa7;
+      --text:         #000000;
+      --text2:        #1a1a1a;
+      --muted:        #555555;
+      --muted2:       #9a9a9a;
+      --danger:       #d0021b;
+      --font-display: 'Archivo Black', 'Arial Black', sans-serif;
+      --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+      --radius:       0px;
+      --radius-sm:    0px;
+      --rule:         3px solid #000;
+      --hair:         1px solid #000;
+    }
+    html { font-synthesis: none; }
+    ::selection { background: var(--accent); color: #fff; }
+    ::-webkit-scrollbar-thumb { background: #000; border-radius: 0; }
+
+    /* Display type: Archivo Black has one weight, so keep it at 400 */
+    .hero-headline, .page-title, .card-title, .stat-value, .kpi-value,
+    .site-name, .exp-title, .cert-title, .award-title, .book-title,
+    .about-card h4, .modal-body h3 { font-family: var(--font-display); font-weight: 400; }
+
+    /* ---- Sidebar ------------------------------------------- */
+    #sidebar { border-right: var(--rule); padding-top: 28px; }
+    .nav-brand { border-bottom: var(--rule); }
+    .nav-brand .site-name { font-size: 17px; letter-spacing: -.01em; }
+    .nav-brand .site-role { color: var(--accent); font-weight: 500; letter-spacing: 0; }
+    .profile-photo { border-radius: 0 !important; }
+    .nav-links { padding: 0; }
+    .nav-links li { margin: 0; border-bottom: var(--hair); }
+    .nav-links li:first-child { border-top: var(--hair); }
+    .nav-link { border-radius: 0; color: #000; padding: 12px 24px; font-weight: 500; }
+    .nav-link:hover { background: #000; color: #fff; }
+    .nav-link.active { background: var(--accent); color: #fff; font-weight: 500; }
+    .nav-footer { border-top: var(--rule); }
+    .nav-footer .status-dot { border-radius: 0; background: var(--accent); }
+    #hamburger { border-radius: 0; border: 2px solid #000; background: #fff; }
+
+    /* ---- Buttons ------------------------------------------- */
+    .btn { border-radius: 0; font-weight: 500; padding: 11px 20px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #000; box-shadow: none; }
+    .btn-ghost { border: 1.5px solid #000; color: #000; }
+    .btn-ghost:hover { background: #000; color: #fff; border-color: #000; }
+
+    /* ---- Hero ---------------------------------------------- */
+    .hero.zr-hero {
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      border-bottom: var(--rule);
+      overflow: visible;
+    }
+    .hero.zr-hero::before { display: none; }
+    .zr-words {
+      padding: 48px 40px;
+      display: flex; flex-direction: column; justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(64px, 9vw, 150px);
+      line-height: .86;
+      letter-spacing: -.03em;
+      color: #000;
+    }
+    .zr-plus { color: var(--accent); }
+    .zr-block { background: var(--accent); padding: 48px 44px; color: #fff; }
+    .zr-block .hero-eyebrow { color: #fff; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .zr-block .hero-eyebrow::before { background: #fff; height: 3px; }
+    .zr-block .hero-headline { color: #fff; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; letter-spacing: -.01em; }
+    .zr-block .hero-headline .highlight { color: #fff; font-style: normal; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+    .zr-block .hero-body { color: #fff; opacity: .92; font-size: 15px; }
+    .zr-block .btn-primary { background: #fff; color: var(--accent); }
+    .zr-block .btn-primary:hover { background: #000; color: #fff; }
+    .zr-block .btn-ghost { border-color: #fff; color: #fff; }
+    .zr-block .btn-ghost:hover { background: #fff; color: var(--accent); }
+
+    /* ---- Stats --------------------------------------------- */
+    .stat-strip { margin: 0 0 56px; border: none; border-bottom: var(--rule); background: #000; gap: 1px; border-radius: 0; }
+    .stat-cell { padding: 22px 28px; }
+    .stat-value { font-size: clamp(40px, 5vw, 64px); color: #000; line-height: 1; letter-spacing: -.02em; }
+    .stat-cell:first-child .stat-value { color: var(--accent); }
+    .stat-label { color: #000; font-size: 13px; font-weight: 500; letter-spacing: 0; margin-top: 8px; }
+
+    /* ---- Page headers -------------------------------------- */
+    .page-header { border-bottom: var(--rule); padding-top: 44px; }
+    .page-tag { color: var(--accent); letter-spacing: .08em; }
+    .page-title { font-size: clamp(36px, 5.5vw, 72px); line-height: .95; letter-spacing: -.025em; }
+    .page-subtitle { color: #000; }
+    .section-divider { border-top: var(--rule); }
+
+    /* ---- About --------------------------------------------- */
+    .about-section-label { color: var(--accent); }
+    .about-section-label::after { background: #000 !important; height: 1px; }
+    .about-card { border: var(--hair); border-top: 6px solid var(--accent); border-radius: 0; background: #fff; }
+    .skill-tag { border-radius: 0; border: 1px solid #000; background: #fff; color: #000; }
+    .skill-dot { border-radius: 0; }
+    .timeline li::before { border-radius: 0; background: var(--accent); }
+    .timeline li span { color: var(--accent); }
+    .exp-icon, .award-icon, .cert-icon, .card-icon { border-radius: 0; }
+    .exp-org { color: var(--accent); }
+    .cert-card { border-radius: 0; border: 1px solid #000; box-shadow: none !important; }
+    .cert-card:hover { background: #000; color: #fff; transform: none; }
+    .cert-card:hover * { color: #fff; }
+
+    /* ---- Books --------------------------------------------- */
+    .book-cover { border-radius: 0; }
+    .book-cover-blue   { background: #002fa7; }
+    .book-cover-green  { background: #000000; }
+    .book-cover-red    { background: #d0d8ee; }
+    .book-cover-amber  { background: #6b6b6b; }
+    .book-cover-purple { background: #e6ecf8; }
+
+    /* ---- Cards (projects, research, ORCID) ----------------- */
+    .card { border: 1px solid #000; border-radius: 0; box-shadow: none !important; background: #fff; }
+    .card:hover { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; transform: none !important; }
+    .card-title { font-size: 19px; line-height: 1.15; letter-spacing: -.01em; }
+    .card-thumb { border-radius: 0; }
+    .icon-green, .icon-purple, .icon-amber, .icon-red, .icon-blue { background: var(--accent-light); }
+    .card-badge { border-radius: 0; font-weight: 500; }
+    .badge-live    { background: var(--accent); color: #fff; }
+    .badge-wip     { background: #000; color: #fff; }
+    .badge-archive { background: #f2f2f2; color: #000; }
+    .badge-new     { background: var(--accent); color: #fff; }
+    .meta-tag { border-radius: 0; border: 1px solid #000; background: #fff; color: #000; }
+    .card-btn { border-radius: 0; border: 1px solid #000; color: #000; background: #fff; }
+    .card-btn:hover { background: #000; color: #fff; }
+    .card-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .card-btn.primary:hover { background: #000; border-color: #000; }
+    .card-journal { color: var(--accent); }
+    .orcid-status a { color: var(--accent); }
+    .bar { border-radius: 0 !important; }
+
+    /* ---- Dashboard KPIs ------------------------------------ */
+    .kpi-card { border: 1px solid #000; border-radius: 0; box-shadow: none !important; }
+    .kpi-card:hover { border-color: var(--accent); box-shadow: none; }
+    .kpi-value { color: #000; letter-spacing: -.02em; }
+    .kpi-label { color: var(--accent); }
+
+    /* ---- Filters & search ---------------------------------- */
+    .filter-btn { border-radius: 0; border: 1px solid #000; color: #000; background: #fff; }
+    .filter-btn:hover { background: #f2f2f2; color: #000; }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .search-input { border-radius: 0; border: 1.5px solid #000; }
+    .search-input:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    /* ---- Modal --------------------------------------------- */
+    .modal { border-radius: 0; border: var(--rule); box-shadow: none; }
+    .modal-header { border-bottom: var(--rule); }
+    .modal-close { border-radius: 0; }
+    .modal-close:hover { background: #000; color: #fff; }
+    .code-block { border-radius: 0; border: 1px solid #000; }
+    .code-block .string { color: #000; }
+
+    /* ---- Responsive ---------------------------------------- */
+    @media (max-width: 900px) {
+      .hero.zr-hero { grid-template-columns: 1fr; padding-top: 56px; }
+      .zr-words { padding: 24px 24px 28px; }
+      .zr-block { padding: 32px 24px; }
+      .stat-strip { margin: 0 0 44px; }
+    }
+    @media (max-width: 540px) {
+      .zr-words { font-size: 64px; }
+      .stat-strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ---- No sidebar: navigation lives in the hero summary ---- */
+    #sidebar, #hamburger { display: none !important; }
+    #main { margin-left: 0 !important; }
+    .zr-words { justify-content: space-between; gap: 28px; }
+    .zr-id { display: flex; align-items: center; gap: 14px; }
+    .zr-photo { width: 64px; height: 64px; object-fit: cover; border: 2px solid #000; flex-shrink: 0; }
+    .zr-name { font-family: var(--font-display); font-size: 20px; line-height: 1.1; letter-spacing: -.01em; }
+    .zr-role { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--accent); letter-spacing: 0; line-height: 1.4; margin-top: 4px; }
+    .zr-big { display: flex; flex-direction: column; }
+    .zr-status { font-family: var(--font-body); font-size: 13px; letter-spacing: 0; line-height: 1.4; color: #000; display: flex; align-items: center; }
+    .zr-status .status-dot { width: 8px; height: 8px; background: var(--accent); display: inline-block; margin-right: 8px; animation: pulse 2.4s ease-in-out infinite; }
+    .zr-menu { margin-top: 30px; display: flex; flex-direction: column; border-top: 1.5px solid #fff; }
+    .zr-menu-btn { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-body); font-size: 15px; font-weight: 500; text-align: left; color: #fff; background: transparent; border: none; border-bottom: 1.5px solid #fff; padding: 11px 4px; cursor: pointer; transition: background var(--transition), color var(--transition), padding var(--transition); }
+    .zr-menu-btn::after { content: "→"; }
+    .zr-menu-btn:hover, .zr-menu-btn:focus-visible { padding-left: 12px; padding-right: 12px; }
+    .zr-menu-btn:hover, .zr-menu-btn:focus-visible { background: #fff; color: var(--accent); outline: none; }
+    .zr-block .hero-cta { margin-top: 18px; }
+
+    /* Slim bar on inner pages */
+    .zr-bar { position: sticky; top: 0; z-index: 90; background: #fff; border-bottom: var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 60px; }
+    body.zr-home .zr-bar { display: none; }
+    .zr-bar-name { font-family: var(--font-display); font-size: 17px; background: none; border: none; cursor: pointer; color: #000; padding: 0; }
+    .zr-bar-links { display: flex; flex-wrap: wrap; gap: 4px; }
+    .zr-bar-links button { font-family: var(--font-body); font-size: 13px; font-weight: 500; background: none; border: none; color: #000; padding: 6px 10px; cursor: pointer; }
+    .zr-bar-links button:hover { background: #000; color: #fff; }
+    .zr-bar-links button.active { background: var(--accent); color: #fff; }
+    @media (max-width: 900px) {
+      .hero.zr-hero { padding-top: 0; }
+      .zr-bar { padding: 10px 24px; }
+      .zr-bar-links button { padding: 6px 8px; }
+    }
   </style>
 </head>
 <body>
@@ -1093,13 +1304,42 @@
   ============================================================ -->
   <main id="main" role="main">
 
+    <!-- Slim navigation bar: shown on every page except Home -->
+    <header class="zr-bar">
+      <button class="zr-bar-name" onclick="showPage('home')">Aung Thura Htoo</button>
+      <nav class="zr-bar-links" aria-label="Page navigation">
+        <button data-page="home" onclick="showPage('home')">Home</button>
+        <button data-page="about" onclick="showPage('about')">About Me</button>
+        <button data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+        <button data-page="projects" onclick="showPage('projects')">Data Projects</button>
+        <button data-page="research" onclick="showPage('research')">Research</button>
+        <button data-page="books" onclick="showPage('books')">Books</button>
+      </nav>
+    </header>
+
     <!-- ══════════════════════════════════════════════════════════
          HOME PAGE
     ══════════════════════════════════════════════════════════ -->
     <section id="page-home" class="page active" aria-label="Home">
 
       <!-- Hero section -->
-      <div class="hero">
+      <div class="hero zr-hero">
+        <!-- Zürich layout: big words left, Klein blue block right -->
+        <div class="zr-words">
+          <div class="zr-id">
+            <img src="images/pro_pic_2.jpeg" alt="Aung Thura Htoo" class="zr-photo" />
+            <div>
+              <div class="zr-name">Aung Thura Htoo</div>
+              <div class="zr-role">Public Health Researcher</div>
+            </div>
+          </div>
+          <div class="zr-big" aria-hidden="true">
+            <span>health</span>
+            <span class="zr-plus">+data</span>
+          </div>
+          <div class="zr-status"><span class="status-dot"></span>Open to opportunities</div>
+        </div>
+        <div class="zr-block">
         <div class="hero-eyebrow">hello, welcome</div>
         <h1 class="hero-headline">
           Public health meets<br/><span class="highlight">data-driven insight</span>
@@ -1109,24 +1349,20 @@
           telemedicine, and analytical dashboards — turning messy health data into 
           actionable decisions across Southeast Asia and beyond.
         </p>
+        <!-- Site navigation (replaces the old sidebar) -->
+        <nav class="zr-menu" aria-label="Main navigation">
+          <button class="zr-menu-btn" onclick="showPage('about')">About Me</button>
+          <button class="zr-menu-btn" onclick="showPage('dashboard')">Dashboard</button>
+          <button class="zr-menu-btn" onclick="showPage('projects')">Data Projects</button>
+          <button class="zr-menu-btn" onclick="showPage('research')">Research</button>
+          <button class="zr-menu-btn" onclick="showPage('books')">Books</button>
+        </nav>
         <div class="hero-cta">
-          <!-- CTA buttons navigate to relevant sections -->
-          <button class="btn btn-primary" onclick="showPage('projects', document.querySelector('[onclick*=projects]'))">
-            View Projects →
-          </button>
-          <button class="btn btn-ghost" onclick="showPage('about', document.querySelector('[onclick*=about]'))">
-            About Me
-          </button>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
-          </a>
-          <a class="btn btn-ghost" href="https://orcid.org/0009-0000-8013-3468" target="_blank" rel="noopener noreferrer">
-            ORCID ↗
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://orcid.org/0009-0000-8013-3468" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
+        </div><!-- /zr-block -->
       </div>
 
       <!-- Quick stats strip -->
@@ -1146,7 +1382,7 @@
         </div>
         <div class="stat-cell">
           <div class="stat-value">3+</div>
-          <div class="stat-label">Years Freelancing</div>
+          <div class="stat-label">Years of Work Experience</div>
         </div>
       </div>
     </section>
@@ -1166,8 +1402,7 @@
         <div class="about-section-label">Introduction</div>
         <div class="about-bio-grid">
           <div class="about-text">
-            <p>Hi — I'm <strong>Aung Thura Htoo</strong>, a public health practitioner and data analyst based in Thailand. I am currently pursuing an MSc in Biomedical &amp; Health Informatics at Mahidol University.</p>
-            <p>My work spans <strong>health information systems</strong>, telemedicine, and interactive data analytics. I've worked in IDP camps and border health settings, and I currently serve as a Health Information System Technical Consultant at Mae Tao Clinic.</p>
+            <p>Hi — I'm <strong>Aung Thura Htoo</strong>, a public health researcher and health informatics practitioner. I am currently pursuing an MSc in Biomedical &amp; Health Informatics at Mahidol University. My work spans <strong>public health research, health services research, implementation research, health information systems</strong>, telemedicine, and interactive data analytics. I've worked in border health settings.</p>
             <p>I'm skilled in improving <strong>data quality, clinical reporting, and decision-making</strong> using R, SQL, Power BI, and Looker Studio. I care deeply about applying data science to real-world public health challenges in low-resource and crisis settings.</p>
           </div>
           <div class="about-card">
@@ -1232,6 +1467,16 @@
           <div class="exp-item">
             <div class="exp-icon">💼</div>
             <div class="exp-body">
+              <div class="exp-title">Research Intern</div>
+              <div class="exp-org">University of Bremen, Germany</div>
+              <div class="exp-period">May 2026 — July 2026</div>
+              <div class="exp-desc">Completed a competitive, scholarship-funded research exchange as part of the MSc in Biomedical and Health Informatics, analysing master’s research data in close collaboration with supervisors at the University of Bremen during a three-month embedded placement.</div>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-icon">💼</div>
+            <div class="exp-body">
               <div class="exp-title">Chief Health Information Officer &amp; Teleconsultant</div>
               <div class="exp-org">FOC Teleclinic</div>
               <div class="exp-period">2025</div>
@@ -1242,30 +1487,10 @@
           <div class="exp-item">
             <div class="exp-icon">💼</div>
             <div class="exp-body">
-              <div class="exp-title">Freelance Data Analyst</div>
-              <div class="exp-org">Self-employed</div>
-              <div class="exp-period">3+ Years</div>
-              <div class="exp-desc">End-to-end data analysis projects for public health and research clients. Specialised in R, Python, SQL, Power BI, and Looker Studio dashboards.</div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-icon">💼</div>
-            <div class="exp-body">
               <div class="exp-title">Academic Manager (Medical)</div>
               <div class="exp-org">Burma Academy</div>
               <div class="exp-period">2022 — 2024</div>
               <div class="exp-desc">Managed medical education programmes, curriculum development, and academic operations for medical students.</div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-icon">💼</div>
-            <div class="exp-body">
-              <div class="exp-title">Public Health Practitioner</div>
-              <div class="exp-org">IDP Camps &amp; Border Areas, Myanmar</div>
-              <div class="exp-period">2020 — 2022</div>
-              <div class="exp-desc">Delivered public health services in internally displaced persons camps and border health settings under crisis conditions.</div>
             </div>
           </div>
 
@@ -2219,5 +2444,22 @@
 })();
 </script>
 
+
+<script>
+  /* Zürich layout: show the slim bar on inner pages, highlight the current page, start at the top */
+  (function () {
+    var original = window.showPage;
+    if (typeof original !== 'function') return;
+    window.showPage = function (id, btn) {
+      original(id, btn);
+      document.body.classList.toggle('zr-home', id === 'home');
+      document.querySelectorAll('.zr-bar-links [data-page]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.page === id);
+      });
+      window.scrollTo(0, 0);
+    };
+    document.body.classList.add('zr-home');
+  })();
+</script>
 </body>
 </html>
