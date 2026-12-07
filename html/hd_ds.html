@@ -4,122 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Heart Disease Classification — Aung Thura Htoo</title>
-
+  <link rel="icon" href="../images/Thura_Logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="icon" href="../images/Thura_Logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#faf7f2;--surface:#ffffff;--surface2:#f5f0e8;--border:#e8dfd0;--border2:#d4c9b5;--accent:#c0622a;--accent-light:#f0ebe3;--accent2:#7a6e5f;--accent3:#d4923c;--accent4:#5a7a6e;--text:#2c2416;--text2:#4a3f30;--muted:#9a8f80;--muted2:#c4b9a8;--font-display:'Lora',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace;--radius:10px;--radius-sm:6px;--transition:0.22s cubic-bezier(0.4,0,0.2,1)}
+    /* SIMPLE THEME — matches index.html */
+    :root{--bg:#fff;--surface2:#f6f7f9;--border:#e5e7eb;--border2:#d1d5db;--text:#1f2937;--text2:#374151;--muted:#6b7280;--accent:#2563eb;--accent-bg:#eff4ff;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--radius:10px}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden}
-    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
-    .top-nav{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px}
-    .top-nav-left{display:flex;align-items:center;gap:18px}
-    .back-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:99px;border:1.5px solid var(--border2);background:transparent;color:var(--text2);font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:all var(--transition)}
-    .back-btn:hover{background:var(--surface2);border-color:var(--accent2)}
-    .nav-divider{width:1px;height:22px;background:var(--border)}
-    .nav-brand-name{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--text)}
-    .nav-brand-role{font-size:11.5px;color:var(--muted);font-family:var(--font-body)}
-    .nav-monogram{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent3));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
-    .nav-links-right{display:flex;align-items:center;gap:4px}
-    .nav-link-item{padding:6px 14px;border-radius:var(--radius-sm);color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;font-family:var(--font-body);transition:background var(--transition),color var(--transition)}
-    .nav-link-item:hover{background:var(--surface2);color:var(--text2)}
-    .page-wrapper{max-width:980px;margin:0 auto;padding:56px 40px 80px}
-    .subpage-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-family:var(--font-body);font-weight:500}
-    .subpage-title{font-family:var(--font-display);font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.5px;color:var(--text);margin-bottom:16px}
-    .subpage-desc{color:var(--text2);font-size:15px;line-height:1.85;max-width:720px;margin-bottom:40px;font-family:var(--font-body)}
-    .header-rule{border:none;border-top:1px solid var(--border);margin-bottom:40px}
-    .content-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:20px}
-    .content-card iframe{width:100%;border:none;border-radius:calc(var(--radius) - 2px);box-shadow:0 4px 16px rgba(44,36,22,.08);transition:box-shadow var(--transition)}
-    .content-card iframe:hover{box-shadow:0 8px 28px rgba(44,36,22,.13)}
-    .action-row{display:flex;gap:10px;flex-wrap:wrap}
-    .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:99px;background:var(--accent);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:all var(--transition)}
-    .btn-primary:hover{background:#a8531f;box-shadow:0 4px 20px rgba(192,98,42,.3)}
-    .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:99px;background:transparent;color:var(--text2);border:1.5px solid var(--border2);font-family:var(--font-body);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:all var(--transition)}
-    .btn-ghost:hover{background:var(--surface2);border-color:var(--accent2)}
-    .site-footer{border-top:1px solid var(--border);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);font-family:var(--font-body)}
-    .footer-left{display:flex;align-items:center;gap:6px}
-    .footer-dot{width:4px;height:4px;border-radius:50%;background:var(--border2)}
-    .footer-links{display:flex;gap:16px}
-    .footer-links a{color:var(--muted);text-decoration:none;transition:color var(--transition)}
-    .footer-links a:hover{color:var(--accent)}
-    @media(max-width:700px){.top-nav{padding:0 20px}.nav-links-right{display:none}.page-wrapper{padding:36px 20px 60px}.site-footer{padding:20px;flex-direction:column;align-items:flex-start}}
-
-    /* ============================================================
-       ZÜRICH · KLEIN BLUE  (matches index.html)
-    ============================================================ */
-    :root{--bg:#ffffff;--surface:#ffffff;--surface2:#f2f2f2;--border:#000000;--border2:#000000;--accent:#002fa7;--accent-light:#e6ecf8;--accent2:#000000;--accent3:#6b6b6b;--accent4:#002fa7;--text:#000000;--text2:#1a1a1a;--muted:#555555;--muted2:#9a9a9a;--font-display:'Archivo Black','Arial Black',sans-serif;--font-body:'Inter','Helvetica Neue',Arial,sans-serif;--radius:0px;--radius-sm:0px;--rule:3px solid #000;--hair:1px solid #000}
-    html{font-synthesis:none}
-    ::selection{background:var(--accent);color:#fff}
-    ::-webkit-scrollbar-thumb{background:#000;border-radius:0}
-    .top-nav{border-bottom:var(--rule);height:64px}
-    .back-btn{border-radius:0;border:1.5px solid #000;color:#000}
-    .back-btn:hover{background:#000;color:#fff;border-color:#000}
-    .nav-divider{background:#000;width:3px}
-    .nav-monogram{border-radius:0;background:var(--accent);font-weight:400;font-size:14px}
-    .nav-brand-name{font-weight:400;font-size:15px;letter-spacing:-.01em}
-    .nav-brand-role{color:var(--accent);font-weight:500}
-    .nav-link-item{color:#000;border-radius:0}
-    .nav-link-item:hover{background:#000;color:#fff}
-    .page-wrapper{max-width:1080px}
-    .subpage-tag{display:inline-block;background:var(--accent);color:#fff;letter-spacing:.06em;padding:5px 10px;margin-bottom:18px}
-    .subpage-title{font-weight:400;font-size:clamp(36px,6vw,76px);line-height:.95;letter-spacing:-.025em;margin-bottom:22px}
-    .subpage-desc{color:#000;border-left:6px solid var(--accent);padding-left:18px;overflow-wrap:anywhere}
-    .header-rule{border-top:var(--rule)}
-    .content-card{border:1px solid #000;border-radius:0;padding:20px;box-shadow:none}
-    .content-card iframe{border-radius:0;box-shadow:none;border:1px solid #000}
-    .content-card iframe:hover{box-shadow:none;outline:2px solid var(--accent);outline-offset:-1px}
-    .btn-primary,.btn-ghost{border-radius:0;padding:12px 22px}
-    .btn-primary:hover{background:#000;box-shadow:none}
-    .btn-ghost{border-color:#000;color:#000}
-    .btn-ghost:hover{background:#000;color:#fff;border-color:#000}
-    .site-footer{border-top:var(--rule);color:#000}
-    .footer-left span:first-child{font-family:var(--font-display)}
-    .footer-dot{border-radius:0;background:var(--accent);width:6px;height:6px}
-    .footer-links a{color:#000;font-weight:500}
-    .footer-links a:hover{color:var(--accent)}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.65}
+    a{color:var(--accent)}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+    .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+    .brand{font-weight:600;font-size:16px;color:var(--text);text-decoration:none}
+    .nav{display:flex;gap:4px;flex-wrap:wrap}
+    .nav a{text-decoration:none;color:var(--text2);font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px}
+    .nav a:hover{background:var(--surface2)}
+    .nav a.active{background:var(--accent-bg);color:var(--accent)}
+    main{padding:36px 0 72px}
+    .back{display:inline-block;font-size:14px;font-weight:500;text-decoration:none;margin-bottom:20px}
+    .back:hover{text-decoration:underline}
+    .tag{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent);background:var(--accent-bg);padding:3px 10px;border-radius:99px;margin-bottom:12px}
+    h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+    .desc{color:var(--text2);max-width:760px;margin-bottom:28px;overflow-wrap:anywhere}
+    .frame{border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:16px}
+    .frame iframe{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface2)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border2);color:var(--text);background:#fff}
+    .btn:hover{background:var(--surface2)}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .btn-primary:hover{background:#1d4ed8}
+    .footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px;color:var(--muted)}
+    .footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer a{color:var(--muted);text-decoration:none;margin-left:16px}
+    .footer a:first-child{margin-left:0}
+    .footer a:hover{color:var(--accent)}
+    @media(max-width:600px){.topbar .wrap{padding-top:10px;padding-bottom:10px}.nav a{padding:6px 10px}}
   </style>
 </head>
 <body>
-  <nav class="top-nav">
-    <div class="top-nav-left">
-      <a href="../index.html" class="back-btn">← Back</a>
-      <div class="nav-divider"></div>
-      <div class="nav-monogram">AT</div>
-      <div>
-        <div class="nav-brand-name">Aung Thura Htoo</div>
-        <div class="nav-brand-role">Public Health Analyst</div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Aung Thura Htoo</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#about">About Me</a>
+        <a href="../index.html#projects" class="active">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <a class="back" href="../index.html#data-projects">← Back to Data Projects</a>
+      <div><span class="tag">Data Project · R · Logistic Regression</span></div>
+      <h1>Heart Disease Classification</h1>
+      <p class="desc">This project develops a logistic regression model to identify key predictors of heart disease. After cleaning and recoding variables, three variable selection methods — stepwise, forward, and backward — are applied to optimize model simplicity and predictive power. A confusion matrix evaluates accuracy, sensitivity, specificity, and precision. Inspired by a DataCamp project.</p>
+      <div class="frame">
+        <iframe src="r_mark/Heart_Disease_Prediction.html" height="720" title="Heart Disease Classification" loading="lazy"></iframe>
+        <div class="actions">
+          <a class="btn btn-primary" href="r_mark/Heart_Disease_Prediction.html" target="_blank" rel="noopener noreferrer">Open full report ↗</a>
+        </div>
       </div>
     </div>
-    <div class="nav-links-right">
-      <a href="../index.html" class="nav-link-item">Home</a>
-    </div>
-  </nav>
-  <div class="page-wrapper">
-    <div class="subpage-tag">Data Project · R · Logistic Regression</div>
-    <h1 class="subpage-title">Heart Disease Classification</h1>
-    <p class="subpage-desc">This project develops a logistic regression model to identify key predictors of heart disease. After cleaning and recoding variables, three variable selection methods — stepwise, forward, and backward — are applied to optimize model simplicity and predictive power. A confusion matrix evaluates accuracy, sensitivity, specificity, and precision. Inspired by a DataCamp project.</p>
-    <hr class="header-rule" />
-    <div class="content-card">
-      <iframe src="r_mark/Heart_Disease_Prediction.html" frameborder="0" height="720"></iframe>
-      <div class="action-row">
-        <a class="btn-primary" href="r_mark/Heart_Disease_Prediction.html" target="_blank" rel="noopener noreferrer">↗ Open Full Report</a>
-        <a class="btn-ghost" href="../index.html">← Back to Portfolio</a>
-      </div>
-    </div>
-  </div>
-  <footer class="site-footer">
-    <div class="footer-left">
-      <span>© Aung Thura Htoo</span>
-      <span class="footer-dot"></span>
-      <span>Public Health Analyst</span>
-    </div>
-    <div class="footer-links">
-      <a href="mailto:thurahtoo.ath2010@gmail.com">Contact</a>
-      <a href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Aung Thura Htoo · Public Health Researcher</span>
+      <span>
+        <a href="mailto:thurahtoo.ath2010@gmail.com">Contact</a>
+        <a href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </span>
     </div>
   </footer>
 </body>

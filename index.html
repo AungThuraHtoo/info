@@ -3,2269 +3,647 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Aung Thura Htoo</title>
+  <title>Aung Thura Htoo — Public Health Researcher</title>
   <link rel="icon" type="image/png" href="images/Thura_Logo.png" />
-
-  <!-- ============================================================
-       FONTS
-       Using Syne (display) + DM Mono (body/code) for a sharp,
-       editorial-tech hybrid feel.
-  ============================================================ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ============================================================
-       CSS CUSTOM PROPERTIES — Warm Blog Design Tokens
+       SIMPLE THEME
+       Change --accent to recolour the whole site.
     ============================================================ */
     :root {
-      --bg:           #faf7f2;      /* warm parchment canvas            */
-      --surface:      #ffffff;      /* card / panel backgrounds         */
-      --surface2:     #f5f0e8;      /* soft warm grey panels            */
-      --border:       #e8dfd0;      /* warm sand borders                */
-      --border2:      #d4c9b5;      /* slightly darker border           */
-      --accent:       #c0622a;      /* warm terracotta / burnt orange   */
-      --accent-light: #f0ebe3;      /* accent tint for backgrounds      */
-      --accent2:      #7a6e5f;      /* warm taupe secondary             */
-      --accent3:      #d4923c;      /* golden amber                     */
-      --accent4:      #5a7a6e;      /* muted sage green                 */
-      --text:         #2c2416;      /* deep warm brown body text        */
-      --text2:        #4a3f30;      /* slightly lighter body text       */
-      --muted:        #9a8f80;      /* warm grey muted text             */
-      --muted2:       #c4b9a8;      /* lighter muted for labels         */
-      --danger:       #c04040;      /* muted red                        */
-      --font-display: 'Lora', Georgia, serif;
-      --font-body:    'Inter', system-ui, sans-serif;
-      --font-mono:    'JetBrains Mono', monospace;
-      --radius:       10px;
-      --radius-sm:    6px;
-      --transition:   0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --bg:        #ffffff;
+      --surface:   #ffffff;
+      --surface2:  #f6f7f9;
+      --border:    #e5e7eb;
+      --border2:   #d1d5db;
+      --text:      #1f2937;
+      --text2:     #374151;
+      --muted:     #6b7280;
+      --accent:    #2563eb;
+      --accent-bg: #eff4ff;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --radius:    10px;
+      --max:       1080px;
     }
-
-    /* ============================================================
-       RESET & BASE
-    ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.65; }
+    a { color: var(--accent); }
+    img { max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    /* ============================================================
-       SCROLLBAR
-    ============================================================ */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+    /* ---- Top bar ---------------------------------------------- */
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav a { text-decoration: none; color: var(--text2); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; transition: background .15s, color .15s; }
+    .nav a:hover { background: var(--surface2); }
+    .nav a.active { background: var(--accent-bg); color: var(--accent); }
 
-    /* ============================================================
-       LAYOUT — sidebar + main
-    ============================================================ */
-    #app { display: flex; min-height: 100vh; }
+    /* ---- Pages ------------------------------------------------ */
+    .page { padding: 48px 0 72px; }
+    .page[hidden] { display: none; }
+    .page-head { margin-bottom: 32px; }
+    .page-head h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+    .page-head p { color: var(--muted); margin-top: 6px; max-width: 620px; }
+    .section-title { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .section-title:first-child { margin-top: 0; }
 
-    /* ============================================================
-       SIDEBAR / NAV
-    ============================================================ */
-    #sidebar {
-      width: 230px;
-      flex-shrink: 0;
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      padding: 36px 0;
-      z-index: 100;
-      transition: transform var(--transition);
-    }
+    /* ---- Buttons ---------------------------------------------- */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--border2); color: var(--text); background: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
+    .btn:hover { background: var(--surface2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
 
-    /* Logo / brand */
-    .nav-brand {
-      padding: 0 28px 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-    .nav-brand .monogram {
-      width: 46px; height: 46px;
-      background: linear-gradient(135deg, var(--accent), var(--accent3));
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 17px;
-      color: #fff;
-      margin-bottom: 14px;
-      letter-spacing: -0.5px;
-    }
-    .nav-brand .site-name {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .nav-brand .site-role {
-      font-size: 11.5px;
-      color: var(--muted);
-      letter-spacing: .04em;
-      margin-top: 3px;
-      font-family: var(--font-body);
-    }
+    /* ---- Hero ------------------------------------------------- */
+    .hero { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+    .hero-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .hero h1 { font-size: clamp(30px, 4.5vw, 42px); line-height: 1.15; letter-spacing: -.02em; }
+    .hero .role { color: var(--accent); font-weight: 500; margin-top: 4px; }
+    .hero .bio { color: var(--text2); margin-top: 14px; max-width: 620px; }
+    .hero .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 16px; }
+    .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 
-    /* Nav links */
-    .nav-links { list-style: none; padding: 0 14px; flex: 1; }
-    .nav-links li { margin-bottom: 2px; }
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      font-family: var(--font-body);
-      cursor: pointer;
-      transition: background var(--transition), color var(--transition);
-      border: none; background: transparent; width: 100%; text-align: left;
-    }
-    .nav-link:hover { background: var(--surface2); color: var(--text2); }
-    .nav-link.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
-    .nav-link .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+    /* ---- Stats ------------------------------------------------ */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 40px 0 0; }
+    .stat { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .stat-value { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+    .stat-label { font-size: 13px; color: var(--muted); }
 
-    /* Nav footer */
-    .nav-footer {
-      padding: 16px 28px 0;
-      border-top: 1px solid var(--border);
-      margin-top: auto;
-    }
-    .nav-footer .status-dot {
-      width: 7px; height: 7px;
-      background: var(--accent4);
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 7px;
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: .3; }
-    }
-    .nav-footer small { font-size: 11.5px; color: var(--muted); }
+    /* ---- Cards ------------------------------------------------ */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+    .card:hover { border-color: var(--border2); box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+    .card-thumb { width: calc(100% + 40px); height: 160px; object-fit: cover; margin: -20px -20px 6px; display: block; border-bottom: 1px solid var(--border); background: var(--surface2); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-icon { font-size: 20px; line-height: 1; }
+    .card-badge { font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 99px; background: var(--accent-bg); color: var(--accent); }
+    .card-title { font-size: 16.5px; font-weight: 600; line-height: 1.35; }
+    .card-journal { font-size: 13px; color: var(--accent); font-weight: 500; }
+    .card-authors { font-size: 12.5px; color: var(--muted); }
+    .card-desc { font-size: 14px; color: var(--text2); flex: 1; }
+    .card-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+    .meta-tag { font-size: 12px; color: var(--muted); background: var(--surface2); border-radius: 6px; padding: 2px 8px; }
+    .card-actions { margin-top: 4px; }
+    .card-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; }
+    .card-btn:hover { text-decoration: underline; }
 
-    /* ============================================================
-       MOBILE HAMBURGER
-    ============================================================ */
-    #hamburger {
-      display: none;
-      position: fixed;
-      top: 14px; left: 14px;
-      z-index: 200;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 18px;
-    }
+    /* ---- Research search & ORCID status ----------------------- */
+    .search-input { width: 100%; border: 1px solid var(--border2); border-radius: 8px; padding: 10px 14px; font: inherit; font-size: 14px; margin-bottom: 12px; outline: none; }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+    .orcid-status { font-size: 13px; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; min-height: 20px; }
+    .orcid-status a { text-decoration: none; }
+    .orcid-spinner { width: 12px; height: 12px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ============================================================
-       MAIN CONTENT
-    ============================================================ */
-    #main {
-      margin-left: 230px;
-      flex: 1;
-      min-height: 100vh;
-    }
-
-    /* ============================================================
-       PAGE SECTIONS
-    ============================================================ */
-    .page { display: none; animation: fadeUp .35s ease both; }
-    .page.active { display: block; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Section header */
-    .page-header {
-      padding: 52px 60px 0;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 32px;
-      margin-bottom: 48px;
-    }
-    .page-tag {
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-family: var(--font-body);
-      font-weight: 500;
-    }
-    .page-title {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3vw, 40px);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
-      color: var(--text);
-    }
-    .page-subtitle {
-      margin-top: 10px;
-      color: var(--muted);
-      max-width: 540px;
-      font-size: 14.5px;
-      font-family: var(--font-body);
-    }
-
-    /* ============================================================
-       INNER PAGE CONTENT AREA
-    ============================================================ */
-    .page-body { padding: 0 60px 80px; }
-
-    /* ============================================================
-       ─── HOME PAGE ──────────────────────────────────────────────
-    ============================================================ */
-    .hero {
-      padding: 72px 60px 56px;
-      position: relative;
-      overflow: hidden;
-    }
-    /* Subtle warm texture on hero */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 60% at 90% 10%, rgba(192,98,42,.07) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(212,146,60,.06) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 22px;
-      position: relative;
-      font-family: var(--font-body);
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 28px; height: 1.5px;
-      background: var(--accent);
-    }
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(34px, 4.5vw, 62px);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -1px;
-      color: var(--text);
-      position: relative;
-      max-width: 680px;
-    }
-    .hero-headline .highlight {
-      color: var(--accent);
-      font-style: italic;
-    }
-    .hero-body {
-      margin-top: 24px;
-      color: var(--text2);
-      font-size: 16px;
-      max-width: 500px;
-      line-height: 1.8;
-      position: relative;
-      font-family: var(--font-body);
-    }
-    .hero-cta {
-      margin-top: 38px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: relative;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 22px;
-      border-radius: 99px;
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all var(--transition);
-      border: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: #a8531f; box-shadow: 0 4px 20px rgba(192,98,42,.3); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text2);
-      border: 1.5px solid var(--border2);
-    }
-    .btn-ghost:hover { background: var(--surface2); border-color: var(--accent2); }
-
-    /* Stat strip */
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 0 60px 56px;
-    }
-    .stat-cell {
-      background: var(--surface);
-      padding: 26px 30px;
-    }
-    .stat-value {
-      font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.5px;
-    }
-    .stat-label { font-size: 11.5px; color: var(--muted); margin-top: 4px; letter-spacing: .04em; font-family: var(--font-body); }
-
-    /* Divider */
-    .section-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0 60px 48px;
-    }
-
-    /* ============================================================
-       ─── ABOUT PAGE ─────────────────────────────────────────────
-    ============================================================ */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 48px;
-      align-items: start;
-    }
-    .about-text p {
-      margin-bottom: 18px;
-      color: var(--text2);
-      line-height: 1.85;
-      font-size: 15px;
-      font-family: var(--font-body);
-    }
-    .about-text p strong { color: var(--text); }
-
-    .about-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-    .about-card h4 {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text2);
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .skill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 5px 13px;
-      font-size: 12.5px;
-      color: var(--text2);
-      margin: 4px 3px;
-      font-family: var(--font-body);
-    }
-    .skill-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .dot-green  { background: var(--accent4); }
-    .dot-purple { background: var(--accent2); }
-    .dot-amber  { background: var(--accent3); }
-    .dot-red    { background: var(--accent); }
-
-    .timeline { list-style: none; margin-top: 8px; }
-    .timeline li {
-      padding: 13px 0 13px 20px;
-      border-left: 2px solid var(--border);
-      position: relative;
-      font-size: 13px;
-      color: var(--muted);
-      font-family: var(--font-body);
-    }
-    .timeline li::before {
-      content: '';
-      width: 8px; height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      position: absolute;
-      left: -5px; top: 19px;
-    }
-    .timeline li strong { display: block; color: var(--text); margin-bottom: 2px; font-size: 13.5px; }
-    .timeline li span { font-size: 11px; color: var(--accent3); font-weight: 500; letter-spacing: .04em; }
-
-    /* ── About page — bio grid ─────────────────────────────── */
-    .about-bio-grid {
-      display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 40px;
-      align-items: start;
-    }
-
-    /* ── Section label (Education / Work / Certs) ──────────── */
-    .about-section-label {
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .about-section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-      margin-left: 4px;
-    }
-
-    /* ── Experience / Education items ──────────────────────── */
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .exp-item {
-      display: flex;
-      gap: 20px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: flex-start;
-    }
-    .exp-item:last-child { border-bottom: none; }
-    .exp-icon {
-      width: 42px; height: 42px;
-      background: var(--accent-light);
-      border: 1px solid rgba(192,98,42,.2);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .exp-body { flex: 1; }
-    .exp-title {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
-    .exp-org {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 3px;
-      font-family: var(--font-body);
-    }
-    .exp-period {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--font-body);
-      margin-bottom: 8px;
-      letter-spacing: .03em;
-    }
-    .exp-desc {
-      font-size: 14px;
-      color: var(--text2);
-      line-height: 1.7;
-      font-family: var(--font-body);
-    }
-
-    /* ── Certificates grid ─────────────────────────────────── */
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-    .cert-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-    .cert-card:hover {
-      border-color: var(--border2);
-      box-shadow: 0 4px 16px rgba(44,36,22,.07);
-    }
-    .cert-icon {
-      font-size: 22px;
-      flex-shrink: 0;
-      width: 40px; height: 40px;
-      background: var(--surface2);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .cert-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      font-family: var(--font-body);
-      line-height: 1.35;
-      margin-bottom: 3px;
-    }
-    .cert-issuer {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--font-body);
-    }
-
-    /* ── Awards grid ───────────────────────────────────────── */
-    .award-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .award-item {
-      display: flex;
-      gap: 20px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: flex-start;
-    }
-    .award-item:last-child { border-bottom: none; }
-    .award-icon {
-      width: 42px; height: 42px;
-      background: linear-gradient(135deg, rgba(212,146,60,.15), rgba(192,98,42,.12));
-      border: 1px solid rgba(212,146,60,.35);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .award-body { flex: 1; }
-    .award-title {
-      font-family: var(--font-display);
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
-    .award-issuer {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent3);
-      font-family: var(--font-body);
-    }
-
-    /* ── Books page ────────────────────────────────────────── */
-    .book-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .book-item {
-      display: flex;
-      gap: 22px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: flex-start;
-    }
-    .book-item:last-child { border-bottom: none; }
-    .book-cover {
-      width: 52px; height: 70px;
-      border-radius: 4px 8px 8px 4px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
-      box-shadow: 3px 3px 10px rgba(44,36,22,.15);
-    }
-    .book-cover-blue   { background: linear-gradient(145deg, #c8d8f0, #a0b8e0); }
-    .book-cover-green  { background: linear-gradient(145deg, #c8e8d0, #a0c8b0); }
-    .book-cover-red    { background: linear-gradient(145deg, #f0c8c8, #e0a0a0); }
-    .book-cover-amber  { background: linear-gradient(145deg, #f0e0b8, #e0c890); }
-    .book-cover-purple { background: linear-gradient(145deg, #dcd0f0, #c0b0e0); }
-    .book-body { flex: 1; }
-    .book-title {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-    .book-author {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 8px;
-      font-family: var(--font-body);
-    }
-    .book-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .book-note {
-      font-size: 13.5px;
-      color: var(--text2);
-      line-height: 1.65;
-      font-style: italic;
-      font-family: var(--font-body);
-    }
-
-    @media (max-width: 900px) {
-      .about-bio-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── End About additions ────────────────────────────────── */
-
-    /* ── Card thumbnail image ──────────────────────────────── */
-    .card-thumb {
-      width: calc(100% + 56px);
-      height: 170px;
-      object-fit: cover;
-      border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
-      display: block;
-      margin: -28px -28px 14px -28px;
-      transition: opacity var(--transition);
-    }
-    .card:hover .card-thumb { opacity: .9; }
-
-    /* ── Profile photo in sidebar ──────────────────────────── */
-    .profile-photo {
-      width: 58px; height: 58px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-      cursor: default;
-    }
-    .card:hover {
-      border-color: var(--border2);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 32px rgba(44,36,22,.08);
-    }
-
-    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .card-icon {
-      width: 44px; height: 44px;
-      border-radius: var(--radius);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .icon-green  { background: rgba(90,122,110,.12); }
-    .icon-purple { background: rgba(122,110,95,.12); }
-    .icon-amber  { background: rgba(212,146,60,.12); }
-    .icon-red    { background: rgba(192,98,42,.12); }
-    .icon-blue   { background: rgba(90,110,140,.12); }
-
-    .card-badge {
-      font-size: 10.5px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-weight: 500;
-      font-family: var(--font-body);
-    }
-    .badge-live    { background: rgba(90,122,110,.12); color: var(--accent4); }
-    .badge-wip     { background: rgba(212,146,60,.12); color: var(--accent3); }
-    .badge-archive { background: rgba(154,143,128,.12); color: var(--muted); }
-    .badge-new     { background: rgba(192,98,42,.12); color: var(--accent); }
-
-    .card-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .card-desc { font-size: 13.5px; color: var(--text2); line-height: 1.65; flex: 1; font-family: var(--font-body); }
-
-    .card-meta { display: flex; gap: 7px; flex-wrap: wrap; }
-    .meta-tag {
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 3px 11px;
-      font-family: var(--font-body);
-    }
-
-    /* Card actions row */
-    .card-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .card-btn {
-      flex: 1;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px;
-      border-radius: 99px;
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all var(--transition);
-      border: 1.5px solid var(--border2);
-      background: transparent;
-      color: var(--muted);
-    }
-    .card-btn:hover { background: var(--surface2); color: var(--text2); }
-    .card-btn.primary {
-      background: var(--accent-light);
-      border-color: rgba(192,98,42,.3);
-      color: var(--accent);
-    }
-    .card-btn.primary:hover { background: rgba(192,98,42,.15); }
-
-    /* ============================================================
-       ─── RESEARCH (ORCID) ───────────────────────────────────────
-    ============================================================ */
-    .orcid-status {
-      font-size: 13px;
-      color: var(--muted);
-      margin: -12px 0 22px;
-      font-family: var(--font-body);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 20px;
-    }
-    .orcid-status a { color: var(--accent); text-decoration: none; }
-    .orcid-status a:hover { text-decoration: underline; }
-    .orcid-spinner {
-      width: 12px; height: 12px;
-      border: 2px solid var(--border2);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: orcidSpin .8s linear infinite;
-    }
-    @keyframes orcidSpin { to { transform: rotate(360deg); } }
-    .card-journal {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
-      font-family: var(--font-body);
-      line-height: 1.45;
-    }
-    .card-authors {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-family: var(--font-body);
-      line-height: 1.5;
-    }
-
-    /* ============================================================
-       ─── DASHBOARD ──────────────────────────────────────────────
-    ============================================================ */
-    .chart-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 5px;
-      height: 52px;
-      margin-top: 8px;
-    }
-    .bar {
-      flex: 1;
-      border-radius: 3px 3px 0 0;
-      background: linear-gradient(180deg, var(--accent3) 0%, rgba(212,146,60,.15) 100%);
-      transition: height var(--transition), opacity var(--transition);
-    }
-    .card:hover .bar { opacity: .75; }
-    .dashboard-top {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-    .kpi-card:hover { border-color: var(--accent3); box-shadow: 0 4px 16px rgba(212,146,60,.1); }
-    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; font-family: var(--font-body); }
-    .kpi-value {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.5px;
-    }
-    .kpi-delta { font-size: 12px; margin-top: 6px; font-family: var(--font-body); }
-    .delta-up   { color: var(--accent4); }
-    .delta-down { color: var(--danger); }
-
-    /* ============================================================
-       ─── MODAL OVERLAY ──────────────────────────────────────────
-    ============================================================ */
-    #modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(44,36,22,.55);
-      backdrop-filter: blur(4px);
-      z-index: 500;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    #modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 700px;
-      max-height: 88vh;
-      overflow-y: auto;
-      animation: scaleIn .25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    }
-    @keyframes scaleIn {
-      from { opacity: 0; transform: scale(.93); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    .modal-header {
-      padding: 28px 32px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-      position: sticky; top: 0; background: var(--surface); z-index: 1;
-    }
-    .modal-close {
-      width: 32px; height: 32px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 15px;
-      color: var(--muted);
-      transition: all var(--transition);
-      flex-shrink: 0;
-    }
-    .modal-close:hover { color: var(--text); background: var(--border); }
-    .modal-body { padding: 28px 32px 32px; }
-    .modal-body p { color: var(--text2); font-size: 14.5px; line-height: 1.8; margin-bottom: 16px; font-family: var(--font-body); }
-    .modal-body h3 {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 24px 0 10px;
-    }
-    .modal-body ul { list-style: none; padding: 0; }
-    .modal-body ul li {
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-      color: var(--text2);
-      display: flex; align-items: center; gap: 10px;
-      font-family: var(--font-body);
-    }
-    .modal-body ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
-    .modal-footer {
-      padding: 20px 32px 28px;
-      border-top: 1px solid var(--border);
-      display: flex; gap: 12px;
-    }
-
-    /* Code block in modal */
-    .code-block {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px 20px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text2);
-      line-height: 1.7;
-      overflow-x: auto;
-      margin: 12px 0;
-    }
-    .code-block .comment { color: var(--muted); font-style: italic; }
-    .code-block .keyword { color: var(--accent); }
-    .code-block .string  { color: var(--accent3); }
-
-    /* ============================================================
-       FILTER BAR
-    ============================================================ */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      padding: 7px 18px;
-      border-radius: 99px;
-      border: 1.5px solid var(--border2);
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .filter-btn:hover { background: var(--surface2); color: var(--text2); }
-    .filter-btn.active {
-      background: var(--accent-light);
-      border-color: rgba(192,98,42,.35);
-      color: var(--accent);
-    }
-
-    /* ============================================================
-       SEARCH BAR
-    ============================================================ */
-    .search-row {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .search-input {
-      flex: 1;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 99px;
-      padding: 10px 20px;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color var(--transition);
-    }
-    .search-input::placeholder { color: var(--muted2); }
-    .search-input:focus { border-color: var(--accent); }
-
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
-    @media (max-width: 900px) {
-      #sidebar { transform: translateX(-100%); }
-      #sidebar.open { transform: translateX(0); }
-      #main { margin-left: 0; }
-      #hamburger { display: flex; align-items: center; justify-content: center; }
-      .page-header, .hero { padding-left: 24px; padding-right: 24px; }
-      .page-body { padding: 0 24px 60px; }
-      .hero { padding-top: 72px; }
-      .dashboard-top { grid-template-columns: 1fr 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      .stat-strip { margin: 0 24px 44px; }
-      .section-divider { margin: 0 24px 44px; }
-    }
-    @media (max-width: 540px) {
-      .dashboard-top { grid-template-columns: 1fr; }
-      .hero-headline { letter-spacing: -.5px; }
-    }
-
-    /* ============================================================
-       ZÜRICH · KLEIN BLUE  (Swiss poster theme)
-       Everything below overrides the original warm theme.
-       To go back, delete this block and the hero wrapper divs.
-    ============================================================ */
-    :root {
-      --bg:           #ffffff;
-      --surface:      #ffffff;
-      --surface2:     #f2f2f2;
-      --border:       #000000;
-      --border2:      #000000;
-      --accent:       #002fa7;   /* Klein blue */
-      --accent-light: #e6ecf8;
-      --accent2:      #000000;
-      --accent3:      #6b6b6b;
-      --accent4:      #002fa7;
-      --text:         #000000;
-      --text2:        #1a1a1a;
-      --muted:        #555555;
-      --muted2:       #9a9a9a;
-      --danger:       #d0021b;
-      --font-display: 'Archivo Black', 'Arial Black', sans-serif;
-      --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
-      --radius:       0px;
-      --radius-sm:    0px;
-      --rule:         3px solid #000;
-      --hair:         1px solid #000;
-    }
-    html { font-synthesis: none; }
-    ::selection { background: var(--accent); color: #fff; }
-    ::-webkit-scrollbar-thumb { background: #000; border-radius: 0; }
-
-    /* Display type: Archivo Black has one weight, so keep it at 400 */
-    .hero-headline, .page-title, .card-title, .stat-value, .kpi-value,
-    .site-name, .exp-title, .cert-title, .award-title, .book-title,
-    .about-card h4, .modal-body h3 { font-family: var(--font-display); font-weight: 400; }
-
-    /* ---- Sidebar ------------------------------------------- */
-    #sidebar { border-right: var(--rule); padding-top: 28px; }
-    .nav-brand { border-bottom: var(--rule); }
-    .nav-brand .site-name { font-size: 17px; letter-spacing: -.01em; }
-    .nav-brand .site-role { color: var(--accent); font-weight: 500; letter-spacing: 0; }
-    .profile-photo { border-radius: 0 !important; }
-    .nav-links { padding: 0; }
-    .nav-links li { margin: 0; border-bottom: var(--hair); }
-    .nav-links li:first-child { border-top: var(--hair); }
-    .nav-link { border-radius: 0; color: #000; padding: 12px 24px; font-weight: 500; }
-    .nav-link:hover { background: #000; color: #fff; }
-    .nav-link.active { background: var(--accent); color: #fff; font-weight: 500; }
-    .nav-footer { border-top: var(--rule); }
-    .nav-footer .status-dot { border-radius: 0; background: var(--accent); }
-    #hamburger { border-radius: 0; border: 2px solid #000; background: #fff; }
-
-    /* ---- Buttons ------------------------------------------- */
-    .btn { border-radius: 0; font-weight: 500; padding: 11px 20px; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #000; box-shadow: none; }
-    .btn-ghost { border: 1.5px solid #000; color: #000; }
-    .btn-ghost:hover { background: #000; color: #fff; border-color: #000; }
-
-    /* ---- Hero ---------------------------------------------- */
-    .hero.zr-hero {
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      border-bottom: var(--rule);
-      overflow: visible;
-    }
-    .hero.zr-hero::before { display: none; }
-    .zr-words {
-      padding: 48px 40px;
-      display: flex; flex-direction: column; justify-content: center;
-      font-family: var(--font-display);
-      font-size: clamp(64px, 9vw, 150px);
-      line-height: .86;
-      letter-spacing: -.03em;
-      color: #000;
-    }
-    .zr-plus { color: var(--accent); }
-    .zr-block { background: var(--accent); padding: 48px 44px; color: #fff; }
-    .zr-block .hero-eyebrow { color: #fff; text-transform: none; letter-spacing: 0; font-size: 13px; }
-    .zr-block .hero-eyebrow::before { background: #fff; height: 3px; }
-    .zr-block .hero-headline { color: #fff; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; letter-spacing: -.01em; }
-    .zr-block .hero-headline .highlight { color: #fff; font-style: normal; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
-    .zr-block .hero-body { color: #fff; opacity: .92; font-size: 15px; }
-    .zr-block .btn-primary { background: #fff; color: var(--accent); }
-    .zr-block .btn-primary:hover { background: #000; color: #fff; }
-    .zr-block .btn-ghost { border-color: #fff; color: #fff; }
-    .zr-block .btn-ghost:hover { background: #fff; color: var(--accent); }
-
-    /* ---- Stats --------------------------------------------- */
-    .stat-strip { margin: 0 0 56px; border: none; border-bottom: var(--rule); background: #000; gap: 1px; border-radius: 0; }
-    .stat-cell { padding: 22px 28px; }
-    .stat-value { font-size: clamp(40px, 5vw, 64px); color: #000; line-height: 1; letter-spacing: -.02em; }
-    .stat-cell:first-child .stat-value { color: var(--accent); }
-    .stat-label { color: #000; font-size: 13px; font-weight: 500; letter-spacing: 0; margin-top: 8px; }
-
-    /* ---- Page headers -------------------------------------- */
-    .page-header { border-bottom: var(--rule); padding-top: 44px; }
-    .page-tag { color: var(--accent); letter-spacing: .08em; }
-    .page-title { font-size: clamp(36px, 5.5vw, 72px); line-height: .95; letter-spacing: -.025em; }
-    .page-subtitle { color: #000; }
-    .section-divider { border-top: var(--rule); }
-
-    /* ---- About --------------------------------------------- */
-    .about-section-label { color: var(--accent); }
-    .about-section-label::after { background: #000 !important; height: 1px; }
-    .about-card { border: var(--hair); border-top: 6px solid var(--accent); border-radius: 0; background: #fff; }
-    .skill-tag { border-radius: 0; border: 1px solid #000; background: #fff; color: #000; }
-    .skill-dot { border-radius: 0; }
-    .timeline li::before { border-radius: 0; background: var(--accent); }
-    .timeline li span { color: var(--accent); }
-    .exp-icon, .award-icon, .cert-icon, .card-icon { border-radius: 0; }
-    .exp-org { color: var(--accent); }
-    .cert-card { border-radius: 0; border: 1px solid #000; box-shadow: none !important; }
-    .cert-card:hover { background: #000; color: #fff; transform: none; }
-    .cert-card:hover * { color: #fff; }
-
-    /* ---- Books --------------------------------------------- */
-    .book-cover { border-radius: 0; }
-    .book-cover-blue   { background: #002fa7; }
-    .book-cover-green  { background: #000000; }
-    .book-cover-red    { background: #d0d8ee; }
-    .book-cover-amber  { background: #6b6b6b; }
-    .book-cover-purple { background: #e6ecf8; }
-
-    /* ---- Cards (projects, research, ORCID) ----------------- */
-    .card { border: 1px solid #000; border-radius: 0; box-shadow: none !important; background: #fff; }
-    .card:hover { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; transform: none !important; }
-    .card-title { font-size: 19px; line-height: 1.15; letter-spacing: -.01em; }
-    .card-thumb { border-radius: 0; }
-    .icon-green, .icon-purple, .icon-amber, .icon-red, .icon-blue { background: var(--accent-light); }
-    .card-badge { border-radius: 0; font-weight: 500; }
-    .badge-live    { background: var(--accent); color: #fff; }
-    .badge-wip     { background: #000; color: #fff; }
-    .badge-archive { background: #f2f2f2; color: #000; }
-    .badge-new     { background: var(--accent); color: #fff; }
-    .meta-tag { border-radius: 0; border: 1px solid #000; background: #fff; color: #000; }
-    .card-btn { border-radius: 0; border: 1px solid #000; color: #000; background: #fff; }
-    .card-btn:hover { background: #000; color: #fff; }
-    .card-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .card-btn.primary:hover { background: #000; border-color: #000; }
-    .card-journal { color: var(--accent); }
-    .orcid-status a { color: var(--accent); }
-    .bar { border-radius: 0 !important; }
-
-    /* ---- Dashboard KPIs ------------------------------------ */
-    .kpi-card { border: 1px solid #000; border-radius: 0; box-shadow: none !important; }
-    .kpi-card:hover { border-color: var(--accent); box-shadow: none; }
-    .kpi-value { color: #000; letter-spacing: -.02em; }
-    .kpi-label { color: var(--accent); }
-
-    /* ---- Filters & search ---------------------------------- */
-    .filter-btn { border-radius: 0; border: 1px solid #000; color: #000; background: #fff; }
-    .filter-btn:hover { background: #f2f2f2; color: #000; }
+    /* ---- Filters ---------------------------------------------- */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-btn { font: inherit; font-size: 13.5px; font-weight: 500; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--border2); background: #fff; color: var(--text2); cursor: pointer; }
+    .filter-btn:hover { background: var(--surface2); }
     .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .search-input { border-radius: 0; border: 1.5px solid #000; }
-    .search-input:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -2px; }
 
-    /* ---- Modal --------------------------------------------- */
-    .modal { border-radius: 0; border: var(--rule); box-shadow: none; }
-    .modal-header { border-bottom: var(--rule); }
-    .modal-close { border-radius: 0; }
-    .modal-close:hover { background: #000; color: #fff; }
-    .code-block { border-radius: 0; border: 1px solid #000; }
-    .code-block .string { color: #000; }
+    /* ---- Projects tabs (Dashboards | Data Projects) ----------- */
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .tab { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; padding: 10px 16px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab span { font-size: 12px; background: var(--surface2); color: var(--muted); border-radius: 99px; padding: 1px 8px; margin-left: 4px; }
+    .tab.active span { background: var(--accent-bg); color: var(--accent); }
+    .tab-panel[hidden] { display: none; }
 
-    /* ---- Responsive ---------------------------------------- */
-    @media (max-width: 900px) {
-      .hero.zr-hero { grid-template-columns: 1fr; padding-top: 56px; }
-      .zr-words { padding: 24px 24px 28px; }
-      .zr-block { padding: 32px 24px; }
-      .stat-strip { margin: 0 0 44px; }
+    /* ---- Small KPI row (Dashboards tab) ----------------------- */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+
+    /* ---- About ------------------------------------------------ */
+    .about-grid { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+    .about-text p { color: var(--text2); margin-bottom: 14px; }
+    .box { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .box h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--surface2); color: var(--text2); }
+
+    .list-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .list-item:last-child { border-bottom: none; }
+    .list-icon { font-size: 20px; width: 28px; flex-shrink: 0; text-align: center; }
+    .item-title { font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+    .item-sub { color: var(--accent); font-size: 14px; font-weight: 500; }
+    .item-period { color: var(--muted); font-size: 13px; }
+    .item-desc { color: var(--text2); font-size: 14px; margin-top: 6px; }
+    .item-note { color: var(--text2); font-size: 14px; margin-top: 6px; font-style: italic; }
+    .item-title small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .cert { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .cert-title { font-weight: 600; font-size: 14px; }
+    .cert-issuer { color: var(--muted); font-size: 13px; }
+
+    /* ---- Footer ----------------------------------------------- */
+    .footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: 13px; color: var(--muted); }
+    .footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    .footer a:first-child { margin-left: 0; }
+    .footer a:hover { color: var(--accent); }
+
+    /* ---- Responsive ------------------------------------------- */
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .stats, .kpis { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 540px) {
-      .zr-words { font-size: 64px; }
-      .stat-strip { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* ---- No sidebar: navigation lives in the hero summary ---- */
-    #sidebar, #hamburger { display: none !important; }
-    #main { margin-left: 0 !important; }
-    .zr-words { justify-content: space-between; gap: 28px; }
-    .zr-id { display: flex; align-items: center; gap: 14px; }
-    .zr-photo { width: 64px; height: 64px; object-fit: cover; border: 2px solid #000; flex-shrink: 0; }
-    .zr-name { font-family: var(--font-display); font-size: 20px; line-height: 1.1; letter-spacing: -.01em; }
-    .zr-role { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--accent); letter-spacing: 0; line-height: 1.4; margin-top: 4px; }
-    .zr-big { display: flex; flex-direction: column; }
-    .zr-status { font-family: var(--font-body); font-size: 13px; letter-spacing: 0; line-height: 1.4; color: #000; display: flex; align-items: center; }
-    .zr-status .status-dot { width: 8px; height: 8px; background: var(--accent); display: inline-block; margin-right: 8px; animation: pulse 2.4s ease-in-out infinite; }
-    .zr-menu { margin-top: 30px; display: flex; flex-direction: column; border-top: 1.5px solid #fff; }
-    .zr-menu-btn { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-body); font-size: 15px; font-weight: 500; text-align: left; color: #fff; background: transparent; border: none; border-bottom: 1.5px solid #fff; padding: 11px 4px; cursor: pointer; transition: background var(--transition), color var(--transition), padding var(--transition); }
-    .zr-menu-btn::after { content: "→"; }
-    .zr-menu-btn:hover, .zr-menu-btn:focus-visible { padding-left: 12px; padding-right: 12px; }
-    .zr-menu-btn:hover, .zr-menu-btn:focus-visible { background: #fff; color: var(--accent); outline: none; }
-    .zr-block .hero-cta { margin-top: 18px; }
-
-    /* Slim bar on inner pages */
-    .zr-bar { position: sticky; top: 0; z-index: 90; background: #fff; border-bottom: var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 60px; }
-    body.zr-home .zr-bar { display: none; }
-    .zr-bar-name { font-family: var(--font-display); font-size: 17px; background: none; border: none; cursor: pointer; color: #000; padding: 0; }
-    .zr-bar-links { display: flex; flex-wrap: wrap; gap: 4px; }
-    .zr-bar-links button { font-family: var(--font-body); font-size: 13px; font-weight: 500; background: none; border: none; color: #000; padding: 6px 10px; cursor: pointer; }
-    .zr-bar-links button:hover { background: #000; color: #fff; }
-    .zr-bar-links button.active { background: var(--accent); color: #fff; }
-    @media (max-width: 900px) {
-      .hero.zr-hero { padding-top: 0; }
-      .zr-bar { padding: 10px 24px; }
-      .zr-bar-links button { padding: 6px 8px; }
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; }
+      .hero-photo { width: 96px; height: 96px; }
+      .topbar .wrap { padding-top: 10px; padding-bottom: 10px; }
+      .nav a { padding: 6px 10px; }
     }
   </style>
 </head>
 <body>
 
 <!-- ============================================================
-     MOBILE HAMBURGER BUTTON
+     TOP BAR — name (home) + three buttons
 ============================================================ -->
-<button id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <img src="images/pro_pic_2.jpeg" alt="" onerror="this.remove()" />
+      Aung Thura Htoo
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about" data-page="about">About Me</a>
+      <a href="#projects" data-page="projects">Projects</a>
+    </nav>
+  </div>
+</header>
 
-<div id="app">
+<main>
 
-  <!-- ============================================================
-       SIDEBAR NAVIGATION
-  ============================================================ -->
-  <nav id="sidebar" role="navigation" aria-label="Main navigation">
+  <!-- ══════════════════════════════════════════════════════════
+       HOME — intro, stats and research
+  ══════════════════════════════════════════════════════════ -->
+  <section id="page-home" class="page">
+    <div class="wrap">
 
-    <!-- Brand / Logo -->
-    <div class="nav-brand">
-      <img src="images/pro_pic_2.jpeg" alt="Aung Thura Htoo" class="profile-photo" />
-      <div class="site-name">Aung Thura Htoo</div>
-      <div class="site-role">Public Health Researcher</div>
-    </div>
-
-    <!-- Navigation Links -->
-    <ul class="nav-links">
-      <li>
-        <!-- HOME link -->
-        <button class="nav-link active" onclick="showPage('home', this)" aria-current="page">
-          <span class="nav-icon">⌂</span> Home
-        </button>
-      </li>
-      <li>
-        <!-- ABOUT ME link -->
-        <button class="nav-link" onclick="showPage('about', this)">
-          <span class="nav-icon">◎</span> About Me
-        </button>
-      </li>
-      <li>
-        <!-- DASHBOARD link -->
-        <button class="nav-link" onclick="showPage('dashboard', this)">
-          <span class="nav-icon">▦</span> Dashboard
-        </button>
-      </li>
-      <li>
-        <!-- DATA PROJECTS link -->
-        <button class="nav-link" onclick="showPage('projects', this)">
-          <span class="nav-icon">◈</span> Data Projects
-        </button>
-      </li>
-      <li>
-        <!-- RESEARCH link -->
-        <button class="nav-link" onclick="showPage('research', this)">
-          <span class="nav-icon">⊞</span> Research
-        </button>
-      </li>
-      <li>
-        <button class="nav-link" onclick="showPage('books', this)">
-          <span class="nav-icon">📚</span> Books
-        </button>
-      </li>
-    </ul>
-
-    <!-- Status indicator -->
-    <div class="nav-footer">
-      <span class="status-dot"></span>
-      <small>Open to opportunities</small>
-    </div>
-  </nav>
-
-  <!-- ============================================================
-       MAIN CONTENT AREA
-  ============================================================ -->
-  <main id="main" role="main">
-
-    <!-- Slim navigation bar: shown on every page except Home -->
-    <header class="zr-bar">
-      <button class="zr-bar-name" onclick="showPage('home')">Aung Thura Htoo</button>
-      <nav class="zr-bar-links" aria-label="Page navigation">
-        <button data-page="home" onclick="showPage('home')">Home</button>
-        <button data-page="about" onclick="showPage('about')">About Me</button>
-        <button data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
-        <button data-page="projects" onclick="showPage('projects')">Data Projects</button>
-        <button data-page="research" onclick="showPage('research')">Research</button>
-        <button data-page="books" onclick="showPage('books')">Books</button>
-      </nav>
-    </header>
-
-    <!-- ══════════════════════════════════════════════════════════
-         HOME PAGE
-    ══════════════════════════════════════════════════════════ -->
-    <section id="page-home" class="page active" aria-label="Home">
-
-      <!-- Hero section -->
-      <div class="hero zr-hero">
-        <!-- Zürich layout: big words left, Klein blue block right -->
-        <div class="zr-words">
-          <div class="zr-id">
-            <img src="images/pro_pic_2.jpeg" alt="Aung Thura Htoo" class="zr-photo" />
-            <div>
-              <div class="zr-name">Aung Thura Htoo</div>
-              <div class="zr-role">Public Health Researcher</div>
-            </div>
+      <div class="hero">
+        <img src="images/pro_pic_2.jpeg" alt="Aung Thura Htoo" class="hero-photo" onerror="this.remove()" />
+        <div>
+          <h1>Aung Thura Htoo</h1>
+          <div class="role">Public Health Researcher · Health Informatics</div>
+          <p class="bio">MSc BHI candidate with hands-on experience in health informatics, telemedicine, and analytical dashboards — turning messy health data into actionable decisions across Southeast Asia and beyond.</p>
+          <div class="links">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn" href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn" href="https://orcid.org/0009-0000-8013-3468" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+            <a class="btn" href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
-          <div class="zr-big" aria-hidden="true">
-            <span>health</span>
-            <span class="zr-plus">+data</span>
-          </div>
-          <div class="zr-status"><span class="status-dot"></span>Open to opportunities</div>
-        </div>
-        <div class="zr-block">
-        <div class="hero-eyebrow">hello, welcome</div>
-        <h1 class="hero-headline">
-          Public health meets<br/><span class="highlight">data-driven insight</span>
-        </h1>
-        <p class="hero-body">
-          MSc BHI candidate with hands-on experience in health informatics, 
-          telemedicine, and analytical dashboards — turning messy health data into 
-          actionable decisions across Southeast Asia and beyond.
-        </p>
-        <!-- Site navigation (replaces the old sidebar) -->
-        <nav class="zr-menu" aria-label="Main navigation">
-          <button class="zr-menu-btn" onclick="showPage('about')">About Me</button>
-          <button class="zr-menu-btn" onclick="showPage('dashboard')">Dashboard</button>
-          <button class="zr-menu-btn" onclick="showPage('projects')">Data Projects</button>
-          <button class="zr-menu-btn" onclick="showPage('research')">Research</button>
-          <button class="zr-menu-btn" onclick="showPage('books')">Books</button>
-        </nav>
-        <div class="hero-cta">
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="btn btn-ghost" href="https://orcid.org/0009-0000-8013-3468" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
-          <a class="btn btn-ghost" href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
-        </div><!-- /zr-block -->
-      </div>
-
-      <!-- Quick stats strip -->
-      <div class="stat-strip">
-        <div class="stat-cell">
-          <div class="stat-value">9</div>
-          <div class="stat-label">Data Projects</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-value">7</div>
-          <div class="stat-label">Dashboards</div>
-        </div>
-        <div class="stat-cell">
-          <!-- Updated automatically from ORCID -->
-          <div class="stat-value" id="stat-publications">1</div>
-          <div class="stat-label" id="stat-publications-label">Publication</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-value">3+</div>
-          <div class="stat-label">Years of Work Experience</div>
+          <div class="status">Open to opportunities</div>
         </div>
       </div>
-    </section>
 
-    <!-- ══════════════════════════════════════════════════════════
-         ABOUT ME PAGE
-    ══════════════════════════════════════════════════════════ -->
-    <section id="page-about" class="page" aria-label="About Me">
-      <div class="page-header">
-        <div class="page-tag">About</div>
-        <h2 class="page-title">About Me</h2>
-        <p class="page-subtitle">Background, skills, and the story behind the work.</p>
-      </div>
-      <div class="page-body">
 
-        <!-- ── Bio + Skills ───────────────────────────────────── -->
-        <div class="about-section-label">Introduction</div>
-        <div class="about-bio-grid">
-          <div class="about-text">
-            <p>Hi — I'm <strong>Aung Thura Htoo</strong>, a public health researcher and health informatics practitioner. I am currently pursuing an MSc in Biomedical &amp; Health Informatics at Mahidol University. My work spans <strong>public health research, health services research, implementation research, health information systems</strong>, telemedicine, and interactive data analytics. I've worked in border health settings.</p>
-            <p>I'm skilled in improving <strong>data quality, clinical reporting, and decision-making</strong> using R, SQL, Power BI, and Looker Studio. I care deeply about applying data science to real-world public health challenges in low-resource and crisis settings.</p>
-          </div>
-          <div class="about-card">
-            <h4>Skills</h4>
-            <div>
-              <span class="skill-tag"><span class="skill-dot dot-green"></span> R</span>
-              <span class="skill-tag"><span class="skill-dot dot-green"></span> Python</span>
-              <span class="skill-tag"><span class="skill-dot dot-amber"></span> SQL</span>
-              <span class="skill-tag"><span class="skill-dot dot-purple"></span> Power BI</span>
-              <span class="skill-tag"><span class="skill-dot dot-purple"></span> Looker Studio</span>
-              <span class="skill-tag"><span class="skill-dot dot-amber"></span> Machine Learning</span>
-              <span class="skill-tag"><span class="skill-dot dot-green"></span> Dashboard Design</span>
-              <span class="skill-tag"><span class="skill-dot dot-red"></span> Health Informatics</span>
-              <span class="skill-tag"><span class="skill-dot dot-purple"></span> Statistics</span>
-              <span class="skill-tag"><span class="skill-dot dot-amber"></span> Data Analysis</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── Education ─────────────────────────────────────── -->
-        <div class="about-section-label" style="margin-top:48px;">Education</div>
-        <div class="exp-list">
-
-          <div class="exp-item">
-            <div class="exp-icon">🎓</div>
-            <div class="exp-body">
-              <div class="exp-title">Master of Science in Biomedical &amp; Health Informatics</div>
-              <div class="exp-org">Mahidol University, Thailand</div>
-              <div class="exp-period">2024 — Present</div>
-              <div class="exp-desc">Specialising in health information systems, digital health, and biomedical data analytics.</div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-icon">🎓</div>
-            <div class="exp-body">
-              <div class="exp-title">Bachelor of Science in Health Science (Bsc HS)</div>
-              <div class="exp-org">University of the People, USA</div>
-              <div class="exp-period">2022 — 2024</div>
-              <div class="exp-desc">CGPA 3.78 / 4.00. Focused on public health, epidemiology, and health systems management.</div>
-            </div>
-          </div>
-
-    
-
-        </div>
-
-        <!-- ── Work Experience ───────────────────────────────── -->
-        <div class="about-section-label" style="margin-top:48px;">Work Experience</div>
-        <div class="exp-list">
-
-          <div class="exp-item">
-            <div class="exp-icon">💼</div>
-            <div class="exp-body">
-              <div class="exp-title">Health Information System Technical Consultant</div>
-              <div class="exp-org">Mae Tao Clinic, Thailand</div>
-              <div class="exp-period">November 2024 — Present</div>
-              <div class="exp-desc">Designing and improving health information systems in a border health clinic serving migrant and displaced populations on the Thai-Myanmar border.</div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-icon">💼</div>
-            <div class="exp-body">
-              <div class="exp-title">Research Intern</div>
-              <div class="exp-org">University of Bremen, Germany</div>
-              <div class="exp-period">May 2026 — July 2026</div>
-              <div class="exp-desc">Completed a competitive, scholarship-funded research exchange as part of the MSc in Biomedical and Health Informatics, analysing master’s research data in close collaboration with supervisors at the University of Bremen during a three-month embedded placement.</div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-icon">💼</div>
-            <div class="exp-body">
-              <div class="exp-title">Chief Health Information Officer &amp; Teleconsultant</div>
-              <div class="exp-org">FOC Teleclinic</div>
-              <div class="exp-period">2025</div>
-              <div class="exp-desc">Led health information management and teleconsultation services, improving data quality and clinical reporting for remote patient care.</div>
-            </div>
-          </div>
-
-          <div class="exp-item">
-            <div class="exp-icon">💼</div>
-            <div class="exp-body">
-              <div class="exp-title">Academic Manager (Medical)</div>
-              <div class="exp-org">Burma Academy</div>
-              <div class="exp-period">2022 — 2024</div>
-              <div class="exp-desc">Managed medical education programmes, curriculum development, and academic operations for medical students.</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- ── Awards ────────────────────────────────────────── -->
-        <div class="about-section-label" style="margin-top:48px;">Awards &amp; Scholarships</div>
-        <div class="award-grid">
-
-          <div class="award-item">
-            <div class="award-icon">🏆</div>
-            <div class="award-body">
-              <div class="award-title">Full Scholarship — Bachelor of Science in Health Science</div>
-              <div class="award-issuer">University of the People</div>
-            </div>
-          </div>
-
-          <div class="award-item">
-            <div class="award-icon">🏆</div>
-            <div class="award-body">
-              <div class="award-title">Erasmus+ Scholarship — Internship in Germany</div>
-              <div class="award-issuer">University of Bremen</div>
-            </div>
-          </div>
-
-          <div class="award-item">
-            <div class="award-icon">🏆</div>
-            <div class="award-body">
-              <div class="award-title">Postgraduate Mobility Scholarship</div>
-              <div class="award-issuer">Mahidol University</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- ── Certificates ───────────────────────────────────── -->
-        <div class="about-section-label" style="margin-top:48px;">Certificates</div>
-        <div class="cert-grid">
-
-          <div class="cert-card">
-            <div class="cert-icon">📜</div>
-            <div>
-              <div class="cert-title">Google Data Analytics Certificate</div>
-              <div class="cert-issuer">Google · Coursera</div>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon">📜</div>
-            <div>
-              <div class="cert-title">Google Advanced Data Analytics Certificate</div>
-              <div class="cert-issuer">Google · Coursera</div>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon">📜</div>
-            <div>
-              <div class="cert-title">Google Project Management Certificate</div>
-              <div class="cert-issuer">Google · Coursera</div>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon">📜</div>
-            <div>
-              <div class="cert-title">Health Informatics Certificate</div>
-              <div class="cert-issuer">Johns Hopkins University</div>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon">📜</div>
-            <div>
-              <div class="cert-title">Associate Data Scientist in R</div>
-              <div class="cert-issuer">DataCamp</div>
-            </div>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-icon">📜</div>
-            <div>
-              <div class="cert-title">Data Analyst in R, Python, SQL, Power BI &amp; Tableau</div>
-              <div class="cert-issuer">DataCamp</div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════
-         DASHBOARD PAGE
-    ══════════════════════════════════════════════════════════ -->
-    <section id="page-dashboard" class="page" aria-label="Dashboard">
-      <div class="page-header">
-        <div class="page-tag">// dashboard.py</div>
-        <h2 class="page-title">Dashboard</h2>
-        <p class="page-subtitle">Live metrics and monitoring across active projects and systems.</p>
-      </div>
-      <div class="page-body">
-
-        <!-- KPI strip -->
-        <div class="dashboard-top">
-          <div class="kpi-card">
-            <div class="kpi-label">Dashboards</div>
-            <div class="kpi-value">7</div>
-            <div class="kpi-delta delta-up">↑ Looker Studio &amp; Tableau</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">ASEAN Countries</div>
-            <div class="kpi-value">10</div>
-            <div class="kpi-delta delta-up">↑ Covered in health dashboards</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">WHO Indicators</div>
-            <div class="kpi-value">56</div>
-            <div class="kpi-delta delta-up">↑ In ASEAN Health Dashboard</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Vaccine Types</div>
-            <div class="kpi-value">14</div>
-            <div class="kpi-delta delta-up">↑ UNICEF ASEAN Coverage</div>
-          </div>
-        </div>
-
-        <!-- Dashboard cards -->
-        <div class="card-grid">
-
-          <!-- Card 1: COVID-19 Dashboard -->
-          <div class="card">
-            <img src="images/COVID_19_8con.png" alt="COVID-19 Dashboard" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-red">🦠</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">COVID-19 Analytics Dashboard</div>
-            <div class="card-desc">Interactive visualization of confirmed cases, recoveries, and deaths across 8 countries from Jan 2020 to Apr 2022. Built with Looker Studio.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Looker Studio</span>
-              <span class="meta-tag">8 Countries</span>
-              <span class="meta-tag">2020–2022</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/COVID_19_Dashboard.html" target="_blank">↗ View Dashboard</a>
-            </div>
-          </div>
-
-          <!-- Card 2: Myanmar Census 2014 -->
-          <div class="card">
-            <img src="images/MMR_Census_2014.png" alt="Myanmar Census Dashboard" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-amber">🗺️</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">Myanmar Census 2014 Dashboard</div>
-            <div class="card-desc">Demographic, literacy, citizenship, and sanitation insights across Myanmar regions from the 2014 national census. Source: DOP Myanmar.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Looker Studio</span>
-              <span class="meta-tag">Demographics</span>
-              <span class="meta-tag">Myanmar</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/Myanmar_Census_2014_Dashboard.html" target="_blank">↗ View Dashboard</a>
-            </div>
-          </div>
-
-          <!-- Card 3: WHO ASEAN Health Indicators -->
-          <div class="card">
-            <img src="images/WHO_Stat_ASEAN_2024.png" alt="WHO ASEAN Health Indicators" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-green">🏥</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">ASEAN Health Indicator Dashboard</div>
-            <div class="card-desc">56 WHO health indicators compared across 10 ASEAN countries. Filter by indicator, country, year, sex, or age group. Source: WHO GHO.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Looker Studio</span>
-              <span class="meta-tag">WHO</span>
-              <span class="meta-tag">56 Indicators</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/WHO_Stat_ASEAN_2024_Dashboard.html" target="_blank">↗ View Dashboard</a>
-            </div>
-          </div>
-
-          <!-- Card 4: Vaccine Coverage ASEAN -->
-          <div class="card">
-            <img src="images/Vacc_Unicef_ASEAN.png" alt="Vaccine Coverage ASEAN" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-purple">💉</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">Vaccine Coverage ASEAN Dashboard</div>
-            <div class="card-desc">14 vaccine types across 10 ASEAN countries with trend data from 2000 to latest year. Source: UNICEF immunization data.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Looker Studio</span>
-              <span class="meta-tag">UNICEF</span>
-              <span class="meta-tag">14 Vaccines</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/Vac_Unicef_ASEAN_Dashboard.html" target="_blank">↗ View Dashboard</a>
-            </div>
-          </div>
-
-          <!-- Card 5: Bangkok Airbnb -->
-          <div class="card">
-            <img src="images/BKK_Airbnb_2024.png" alt="Bangkok Airbnb Dashboard" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-blue">🏙️</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">Bangkok Airbnb Market Dashboard</div>
-            <div class="card-desc">Room type distribution, availability, host listings, and price by neighborhood. Dataset: 23,651 observations. Source: Inside Airbnb.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Looker Studio</span>
-              <span class="meta-tag">23,651 Records</span>
-              <span class="meta-tag">Bangkok</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/Bangkok_Airbnb_Dashboard.html" target="_blank">↗ View Dashboard</a>
-            </div>
-          </div>
-
-          <!-- Card 6: WDI ASEAN -->
-          <div class="card">
-            <img src="images/WDI_ASEAN_2024.png" alt="WDI ASEAN Dashboard" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-green">🌐</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">WDI Statistics ASEAN Dashboard</div>
-            <div class="card-desc">26 World Bank development indicators across ASEAN countries with trend analysis from 1960 to present. Source: World Bank WDI.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Looker Studio</span>
-              <span class="meta-tag">World Bank</span>
-              <span class="meta-tag">26 Indicators</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/WDI_ASEAN_Dashboard.html" target="_blank">↗ View Dashboard</a>
-            </div>
-          </div>
-
-          <!-- Card 7: World Malaria Tableau -->
-          <div class="card">
-            <img src="images/World_Malaria_2023.png" alt="World Malaria Dashboard" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-amber">🦟</div>
-              <span class="card-badge badge-live">Live</span>
-            </div>
-            <div class="card-title">World Malaria 2023 Dashboard</div>
-            <div class="card-desc">Global malaria cases and deaths from 2000–2023 using WHO data. Built in Tableau with interactive maps and trend analysis.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Tableau</span>
-              <span class="meta-tag">WHO</span>
-              <span class="meta-tag">2000–2023</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="https://public.tableau.com/views/Malaria_Dashboard/Malaria?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">↗ Open in Tableau</a>
-            </div>
-          </div>
-
-        </div><!-- /card-grid -->
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════
-         DATA PROJECTS PAGE
-    ══════════════════════════════════════════════════════════ -->
-    <section id="page-projects" class="page" aria-label="Data Projects">
-      <div class="page-header">
-        <div class="page-tag">// projects/</div>
-        <h2 class="page-title">Data Projects</h2>
-        <p class="page-subtitle">Step-by-step data analysis using R and Python — from import to insight.</p>
-      </div>
-      <div class="page-body">
-
-        <!-- Filter tabs -->
-        <div class="filter-bar">
-          <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
-          <button class="filter-btn" onclick="setFilter(this,'ml')">Machine Learning</button>
-          <button class="filter-btn" onclick="setFilter(this,'viz')">Visualisation</button>
-          <button class="filter-btn" onclick="setFilter(this,'health')">Public Health</button>
-        </div>
-
-        <div class="card-grid">
-
-          <!-- Project 1: Diabetes Classification -->
-          <div class="card" data-cat="ml">
-            <img src="images/dm.jpg" alt="Diabetes Classification" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-green">🧠</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">Diabetes Classification Using Random Forest</div>
-            <div class="card-desc">Classification of diabetes using random forest in R. Explores the interplay between lifestyle factors and diabetes risk. Includes feature importance analysis.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">Random Forest</span>
-              <span class="meta-tag">ML</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/dm_project.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 2: Airbnb Bangkok -->
-          <div class="card" data-cat="viz">
-            <img src="images/Airbnb_bkk.png" alt="Airbnb Bangkok" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-blue">🏙️</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">Airbnb Bangkok Market Analysis</div>
-            <div class="card-desc">Data cleaning and analysis of 23,651 Bangkok Airbnb listings using R. Explores room types, short vs long-term rentals, hosts, and neighborhood pricing.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">ggplot2</span>
-              <span class="meta-tag">23,651 Records</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/airbnb_bkk.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 3: Maternal Health Risk -->
-          <div class="card" data-cat="ml health">
-            <img src="images/mh_risk.jpg" alt="Maternal Health Risk" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-purple">🤰</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">Maternal Health Risk Classification</div>
-            <div class="card-desc">Classification of maternal health risk using random forest and logistic regression in R. Addresses a critical global public health challenge in low-resource settings.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">Random Forest</span>
-              <span class="meta-tag">Logistic Regression</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/mh_risk.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 4: Heart Disease -->
-          <div class="card" data-cat="ml health">
-            <img src="images/hd_ds.png" alt="Heart Disease Classification" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-red">❤️</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">Heart Disease Classification</div>
-            <div class="card-desc">Logistic regression model to identify predictors of heart disease. Uses stepwise, forward, and backward variable selection. Evaluates via confusion matrix. (DataCamp)</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">Logistic Regression</span>
-              <span class="meta-tag">Classification</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/hd_ds.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 5: COVID-19 Impact US Hospitals -->
-          <div class="card" data-cat="health viz">
-            <img src="images/COVID_19_Impact.png" alt="COVID-19 Hospital Impact" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-amber">🏥</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">COVID-19 Impact on U.S. Hospitals</div>
-            <div class="card-desc">R-based exploration of inpatient and ICU utilization during the pandemic. Dataset from U.S. Dept. of Health &amp; Human Services — 1,045,406 observations, 128 variables.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">1M+ Records</span>
-              <span class="meta-tag">HHS Data</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/covid_19_impact_US_hospitals.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 6: ASEAN Vaccine Coverage -->
-          <div class="card" data-cat="health viz">
-            <img src="images/Asean_Vacc.png" alt="ASEAN Vaccine Coverage" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-green">💉</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">ASEAN Vaccine Coverage Trends</div>
-            <div class="card-desc">Python visualization of 14 vaccine coverage types across 10 ASEAN countries (2000–2023). Data pivoted from long to wide format; visualized using Seaborn.</div>
-            <div class="card-meta">
-              <span class="meta-tag">Python</span>
-              <span class="meta-tag">Seaborn</span>
-              <span class="meta-tag">UNICEF</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/asean_vaccine_coverage.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 7: WHO Health Statistics -->
-          <div class="card" data-cat="health viz">
-            <img src="images/Health_Stat_WHO_May2024.png" alt="WHO Health Statistics" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-purple">📊</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">WHO Health Statistics: ASEAN &amp; Myanmar</div>
-            <div class="card-desc">Intermediate R analysis of WHO health statistics across four datasets. Identifies ASEAN health indicators using custom functions and intermediate R techniques.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">WHO Data</span>
-              <span class="meta-tag">ASEAN</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="html/who_stat_asean_mmr.html" target="_blank">↗ View Project</a>
-            </div>
-          </div>
-
-          <!-- Project 8: Flight Duration -->
-          <div class="card" data-cat="viz">
-            <img src="images/flight_duration.png" alt="Flight Duration Analysis" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-blue">✈️</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">Flight Duration Trends Analysis</div>
-            <div class="card-desc">Analysis of flight data to uncover duration patterns and global air travel efficiency using R. Hosted on DataCamp DataLab.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">DataCamp</span>
-              <span class="meta-tag">EDA</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="https://www.datacamp.com/datalab/w/4d771fe4-2eb6-48cb-8449-5513520c9c77/edit#526d1406-8b28-4310-96d7-cd9d299b28bc" target="_blank" rel="noopener noreferrer">↗ Open on DataCamp</a>
-            </div>
-          </div>
-
-          <!-- Project 9: Nobel Prize Winners -->
-          <div class="card" data-cat="viz">
-            <img src="images/nobel.png" alt="Nobel Prize Analysis" class="card-thumb" />
-            <div class="card-header">
-              <div class="card-icon icon-amber">🏆</div>
-              <span class="card-badge badge-live">Published</span>
-            </div>
-            <div class="card-title">Nobel Prize Winners Analysis</div>
-            <div class="card-desc">Using R and SQL to analyze Nobel laureates' achievements and demographic patterns across decades. Hosted on DataCamp DataLab.</div>
-            <div class="card-meta">
-              <span class="meta-tag">R</span>
-              <span class="meta-tag">SQL</span>
-              <span class="meta-tag">DataCamp</span>
-            </div>
-            <div class="card-actions">
-              <a class="card-btn primary" href="https://www.datacamp.com/datalab/w/c7e454b0-2305-43cf-8067-bed62faf35a7/edit" target="_blank" rel="noopener noreferrer">↗ Open on DataCamp</a>
-            </div>
-          </div>
-
-        </div><!-- /card-grid -->
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════
-         RESEARCH PAGE
-         Publications are loaded live from ORCID (see the
-         ORCID PUBLICATIONS LOADER script near the bottom).
-    ══════════════════════════════════════════════════════════ -->
-    <section id="page-research" class="page" aria-label="Research">
-      <div class="page-header">
-        <div class="page-tag">// research/publications</div>
-        <h2 class="page-title">Research</h2>
-        <p class="page-subtitle">Peer-reviewed publications in public health, tropical diseases, and digital health — synced from my ORCID record.</p>
-      </div>
-      <div class="page-body">
-
-        <!-- Search bar -->
-        <div class="search-row">
-          <input class="search-input" type="search" placeholder="Search papers, keywords, journals…" oninput="filterResearch(this.value)" />
-        </div>
-
-        <!-- ORCID sync status (filled in by script) -->
+      <!-- Research (loaded live from ORCID) -->
+      <div id="research">
+        <h2 class="section-title" style="margin-top:48px;">Research</h2>
+        <input class="search-input" type="search" placeholder="Search papers, keywords, journals…" oninput="filterResearch(this.value)" />
         <div class="orcid-status" id="orcid-status"></div>
 
         <div class="card-grid" id="research-grid">
-
-          <!-- Fallback card: shown only if ORCID can't be reached
-               and nothing is cached. Removed once ORCID loads. -->
+          <!-- Fallback card: shown only if ORCID can't be reached and nothing is cached -->
           <div class="card" data-fallback="true" data-keywords="otitis media bacteriology antimicrobial myanmar mandalay ENT">
             <div class="card-header">
-              <div class="card-icon icon-green">📄</div>
-              <span class="card-badge badge-live">Published</span>
+              <div class="card-icon">📄</div>
+              <span class="card-badge">Published</span>
             </div>
             <div class="card-title">Bacteriologic Profile and Antimicrobial Susceptibility of Chronic Suppurative Otitis Media</div>
-            <div class="card-desc">International Journal of Microbiology, Mycology &amp; Tropical Diseases. Analyzes bacteriologic profile and antimicrobial susceptibility patterns of CSOM in Mandalay, Myanmar.</div>
+            <div class="card-journal">International Journal of Microbiology, Mycology &amp; Tropical Diseases</div>
+            <div class="card-desc">Analyzes bacteriologic profile and antimicrobial susceptibility patterns of CSOM in Mandalay, Myanmar.</div>
             <div class="card-meta">
               <span class="meta-tag">Microbiology</span>
               <span class="meta-tag">Myanmar</span>
               <span class="meta-tag">ENT</span>
             </div>
             <div class="card-actions">
-              <a class="card-btn primary" href="https://ijmmtd.org/ahead/15289" target="_blank" rel="noopener noreferrer">↗ Read in Journal</a>
+              <a class="card-btn" href="https://ijmmtd.org/ahead/15289" target="_blank" rel="noopener noreferrer">Read in journal ↗</a>
             </div>
           </div>
-
-        </div><!-- /card-grid -->
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════
-         BOOKS PAGE
-    ══════════════════════════════════════════════════════════ -->
-    <section id="page-books" class="page" aria-label="Books">
-      <div class="page-header">
-        <div class="page-tag">Reading</div>
-        <h2 class="page-title">Books</h2>
-        <p class="page-subtitle">Books that shaped how I think about health, data, and the world.</p>
-      </div>
-      <div class="page-body">
-
-        <div class="about-section-label">Epidemiology &amp; Health Informatics</div>
-        <div class="book-list">
-
-          <div class="book-item">
-            <div class="book-cover book-cover-red">📕</div>
-            <div class="book-body">
-              <div class="book-title">Essentials of Epidemiology in Public Health <span style="font-weight:400;color:var(--muted);font-size:12px;">4th ed.</span></div>
-              <div class="book-author">Ann Aschengrau &amp; George R. Seage III</div>
-              <div class="book-tags">
-                <span class="meta-tag">Epidemiology</span>
-                <span class="meta-tag">Public Health</span>
-              </div>
-              <div class="book-note">A rigorous and accessible foundation for epidemiologic thinking — study design, bias, confounding, and causal inference all covered with clarity.</div>
-            </div>
-          </div>
-
-          <div class="book-item">
-            <div class="book-cover book-cover-blue">📘</div>
-            <div class="book-body">
-              <div class="book-title">Health Information Systems: Architectures and Strategies <span style="font-weight:400;color:var(--muted);font-size:12px;">2nd ed.</span></div>
-              <div class="book-author">Alfred Winter</div>
-              <div class="book-tags">
-                <span class="meta-tag">Health Informatics</span>
-                <span class="meta-tag">HIS Architecture</span>
-              </div>
-              <div class="book-note">A systematic framework for understanding how health information systems are designed and governed — essential reading for HIS work in any setting.</div>
-            </div>
-          </div>
-
-          <div class="book-item">
-            <div class="book-cover book-cover-green">📗</div>
-            <div class="book-body">
-              <div class="book-title">Problem-Oriented Medical Record in Electronic Healthcare System</div>
-              <div class="book-author">Gheun-Ho Kim</div>
-              <div class="book-tags">
-                <span class="meta-tag">EHR</span>
-                <span class="meta-tag">Clinical Informatics</span>
-              </div>
-              <div class="book-note">Bridges clinical documentation logic with electronic system design — deeply relevant to how structured medical records function in real-world HIS implementations.</div>
-            </div>
-          </div>
-
         </div>
-
-        <div class="about-section-label" style="margin-top:40px;">Statistics &amp; Machine Learning</div>
-        <div class="book-list">
-
-          <div class="book-item">
-            <div class="book-cover book-cover-amber">📙</div>
-            <div class="book-body">
-              <div class="book-title">The StatQuest Illustrated Guide to Machine Learning</div>
-              <div class="book-author">Josh Starmer</div>
-              <div class="book-tags">
-                <span class="meta-tag">Machine Learning</span>
-                <span class="meta-tag">Statistics</span>
-              </div>
-              <div class="book-note">Starmer has a rare talent for making complex ML concepts genuinely intuitive. The visual approach makes this one of the most accessible ML books I've encountered.</div>
-            </div>
-          </div>
-
-          <div class="book-item">
-            <div class="book-cover book-cover-purple">📘</div>
-            <div class="book-body">
-              <div class="book-title">Intuitive Biostatistics <span style="font-weight:400;color:var(--muted);font-size:12px;">4th ed.</span></div>
-              <div class="book-author">Harvey Motulsky</div>
-              <div class="book-tags">
-                <span class="meta-tag">Biostatistics</span>
-                <span class="meta-tag">Research Methods</span>
-              </div>
-              <div class="book-note">The ideal biostatistics reference for health researchers — prioritises conceptual understanding over formulas, making it invaluable for interpreting medical literature.</div>
-            </div>
-          </div>
-
-          <div class="book-item">
-            <div class="book-cover book-cover-blue">📖</div>
-            <div class="book-body">
-              <div class="book-title">Naked Statistics</div>
-              <div class="book-author">Charles Wheelan</div>
-              <div class="book-tags">
-                <span class="meta-tag">Statistics</span>
-                <span class="meta-tag">Data Literacy</span>
-              </div>
-              <div class="book-note">A witty, demystifying tour through statistics that reinforces why quantitative reasoning matters — great for building intuition before diving into heavier methodology texts.</div>
-            </div>
-          </div>
-
-        </div>
-
       </div>
-    </section>
 
-  </main>
-</div>
-
-<!-- ============================================================
-     MODAL OVERLAY  — used for all "View Details / View Project /
-     View Abstract" buttons that open an internal page rather than
-     an external URL.
-============================================================ -->
-<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-     onclick="closeModalOnBackdrop(event)">
-  <div class="modal" id="modal-box">
-    <div class="modal-header">
-      <div>
-        <div class="page-tag" id="modal-tag">// detail</div>
-        <h2 class="page-title" id="modal-title" style="font-size:22px"></h2>
-      </div>
-      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
     </div>
-    <div class="modal-body" id="modal-body"></div>
-    <div class="modal-footer" id="modal-footer"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ABOUT ME
+  ══════════════════════════════════════════════════════════ -->
+  <section id="page-about" class="page" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>About Me</h1>
+        <p>Background, skills, and the story behind the work.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Hi — I'm <strong>Aung Thura Htoo</strong>, a public health researcher and health informatics practitioner. I am currently pursuing an MSc in Biomedical &amp; Health Informatics at Mahidol University. My work spans <strong>public health research, health services research, implementation research, health information systems</strong>, telemedicine, and interactive data analytics. I've worked in border health settings.</p>
+          <p>I'm skilled in improving <strong>data quality, clinical reporting, and decision-making</strong> using R, SQL, Power BI, and Looker Studio. I care deeply about applying data science to real-world public health challenges in low-resource and crisis settings.</p>
+        </div>
+        <div class="box">
+          <h3>Skills</h3>
+          <div class="tags">
+            <span class="tag">R</span><span class="tag">Python</span><span class="tag">SQL</span>
+            <span class="tag">Power BI</span><span class="tag">Looker Studio</span><span class="tag">Machine Learning</span>
+            <span class="tag">Dashboard Design</span><span class="tag">Health Informatics</span>
+            <span class="tag">Statistics</span><span class="tag">Data Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Education</h2>
+      <div class="list-item">
+        <div class="list-icon">🎓</div>
+        <div>
+          <div class="item-title">Master of Science in Biomedical &amp; Health Informatics</div>
+          <div class="item-sub">Mahidol University, Thailand</div>
+          <div class="item-period">2024 — Present</div>
+          <div class="item-desc">Specialising in health information systems, digital health, and biomedical data analytics.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">🎓</div>
+        <div>
+          <div class="item-title">Bachelor of Science in Health Science (BSc HS)</div>
+          <div class="item-sub">University of the People, USA</div>
+          <div class="item-period">2022 — 2024</div>
+          <div class="item-desc">CGPA 3.78 / 4.00. Focused on public health, epidemiology, and health systems management.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Work Experience</h2>
+      <div class="list-item">
+        <div class="list-icon">💼</div>
+        <div>
+          <div class="item-title">Health Information System Technical Consultant</div>
+          <div class="item-sub">Mae Tao Clinic, Thailand</div>
+          <div class="item-period">November 2024 — Present</div>
+          <div class="item-desc">Designing and improving health information systems in a border health clinic serving migrant and displaced populations on the Thai-Myanmar border.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">💼</div>
+        <div>
+          <div class="item-title">Research Intern</div>
+          <div class="item-sub">University of Bremen, Germany</div>
+          <div class="item-period">May 2026 — July 2026</div>
+          <div class="item-desc">Completed a competitive, scholarship-funded research exchange as part of the MSc in Biomedical and Health Informatics, analysing master’s research data in close collaboration with supervisors at the University of Bremen during a three-month embedded placement.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">💼</div>
+        <div>
+          <div class="item-title">Chief Health Information Officer &amp; Teleconsultant</div>
+          <div class="item-sub">FOC Teleclinic</div>
+          <div class="item-period">2025</div>
+          <div class="item-desc">Led health information management and teleconsultation services, improving data quality and clinical reporting for remote patient care.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">💼</div>
+        <div>
+          <div class="item-title">Academic Manager (Medical)</div>
+          <div class="item-sub">Burma Academy</div>
+          <div class="item-period">2022 — 2024</div>
+          <div class="item-desc">Managed medical education programmes, curriculum development, and academic operations for medical students.</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Awards &amp; Scholarships</h2>
+      <div class="list-item">
+        <div class="list-icon">🏆</div>
+        <div><div class="item-title">Full Scholarship — Bachelor of Science in Health Science</div><div class="item-sub">University of the People</div></div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">🏆</div>
+        <div><div class="item-title">Erasmus+ Scholarship — Internship in Germany</div><div class="item-sub">University of Bremen</div></div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">🏆</div>
+        <div><div class="item-title">Postgraduate Mobility Scholarship</div><div class="item-sub">Mahidol University</div></div>
+      </div>
+
+      <h2 class="section-title">Certificates</h2>
+      <div class="cert-grid">
+        <div class="cert"><div class="cert-title">Google Data Analytics Certificate</div><div class="cert-issuer">Google · Coursera</div></div>
+        <div class="cert"><div class="cert-title">Google Advanced Data Analytics Certificate</div><div class="cert-issuer">Google · Coursera</div></div>
+        <div class="cert"><div class="cert-title">Google Project Management Certificate</div><div class="cert-issuer">Google · Coursera</div></div>
+        <div class="cert"><div class="cert-title">Health Informatics Certificate</div><div class="cert-issuer">Johns Hopkins University</div></div>
+        <div class="cert"><div class="cert-title">Associate Data Scientist in R</div><div class="cert-issuer">DataCamp</div></div>
+        <div class="cert"><div class="cert-title">Data Analyst in R, Python, SQL, Power BI &amp; Tableau</div><div class="cert-issuer">DataCamp</div></div>
+      </div>
+
+      <h2 class="section-title">Books I Recommend</h2>
+      <div class="list-item">
+        <div class="list-icon">📕</div>
+        <div>
+          <div class="item-title">Essentials of Epidemiology in Public Health <small>4th ed.</small></div>
+          <div class="item-sub">Ann Aschengrau &amp; George R. Seage III</div>
+          <div class="item-note">A rigorous and accessible foundation for epidemiologic thinking — study design, bias, confounding, and causal inference all covered with clarity.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">📘</div>
+        <div>
+          <div class="item-title">Health Information Systems: Architectures and Strategies <small>2nd ed.</small></div>
+          <div class="item-sub">Alfred Winter</div>
+          <div class="item-note">A systematic framework for understanding how health information systems are designed and governed — essential reading for HIS work in any setting.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">📗</div>
+        <div>
+          <div class="item-title">Problem-Oriented Medical Record in Electronic Healthcare System</div>
+          <div class="item-sub">Gheun-Ho Kim</div>
+          <div class="item-note">Bridges clinical documentation logic with electronic system design — deeply relevant to how structured medical records function in real-world HIS implementations.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">📙</div>
+        <div>
+          <div class="item-title">The StatQuest Illustrated Guide to Machine Learning</div>
+          <div class="item-sub">Josh Starmer</div>
+          <div class="item-note">Starmer has a rare talent for making complex ML concepts genuinely intuitive. The visual approach makes this one of the most accessible ML books I've encountered.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">📘</div>
+        <div>
+          <div class="item-title">Intuitive Biostatistics <small>4th ed.</small></div>
+          <div class="item-sub">Harvey Motulsky</div>
+          <div class="item-note">The ideal biostatistics reference for health researchers — prioritises conceptual understanding over formulas, making it invaluable for interpreting medical literature.</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon">📖</div>
+        <div>
+          <div class="item-title">Naked Statistics</div>
+          <div class="item-sub">Charles Wheelan</div>
+          <div class="item-note">A witty, demystifying tour through statistics that reinforces why quantitative reasoning matters — great for building intuition before diving into heavier methodology texts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PROJECTS — two tabs: Dashboards and Data Projects
+  ══════════════════════════════════════════════════════════ -->
+  <section id="page-projects" class="page" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Projects</h1>
+        <p>Interactive dashboards and step-by-step data analysis in R and Python.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <a href="#dashboard" class="tab" data-tab="dashboard" role="tab">Dashboards <span>7</span></a>
+        <a href="#data-projects" class="tab" data-tab="data" role="tab">Data Projects <span>9</span></a>
+      </div>
+
+      <!-- ── Dashboards tab ─────────────────────────────────── -->
+      <div id="tab-dashboard" class="tab-panel">
+
+      <div class="card-grid">
+        <div class="card">
+          <img src="images/COVID_19_8con.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🦠</div><span class="card-badge">Looker Studio</span></div>
+          <div class="card-title">COVID-19 Analytics Dashboard</div>
+          <div class="card-desc">Interactive visualization of confirmed cases, recoveries, and deaths across 8 countries from Jan 2020 to Apr 2022.</div>
+          <div class="card-meta"><span class="meta-tag">8 Countries</span><span class="meta-tag">2020–2022</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/COVID_19_Dashboard.html">View dashboard →</a></div>
+        </div>
+
+        <div class="card">
+          <img src="images/MMR_Census_2014.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🗺️</div><span class="card-badge">Looker Studio</span></div>
+          <div class="card-title">Myanmar Census 2014 Dashboard</div>
+          <div class="card-desc">Demographic, literacy, citizenship, and sanitation insights across Myanmar regions from the 2014 national census. Source: DOP Myanmar.</div>
+          <div class="card-meta"><span class="meta-tag">Demographics</span><span class="meta-tag">Myanmar</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/Myanmar_Census_2014_Dashboard.html">View dashboard →</a></div>
+        </div>
+
+        <div class="card">
+          <img src="images/WHO_Stat_ASEAN_2024.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🏥</div><span class="card-badge">Looker Studio</span></div>
+          <div class="card-title">ASEAN Health Indicator Dashboard</div>
+          <div class="card-desc">56 WHO health indicators compared across 10 ASEAN countries. Filter by indicator, country, year, sex, or age group. Source: WHO GHO.</div>
+          <div class="card-meta"><span class="meta-tag">WHO</span><span class="meta-tag">56 Indicators</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/WHO_Stat_ASEAN_2024_Dashboard.html">View dashboard →</a></div>
+        </div>
+
+        <div class="card">
+          <img src="images/Vacc_Unicef_ASEAN.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">💉</div><span class="card-badge">Looker Studio</span></div>
+          <div class="card-title">Vaccine Coverage ASEAN Dashboard</div>
+          <div class="card-desc">14 vaccine types across 10 ASEAN countries with trend data from 2000 to the latest year. Source: UNICEF immunization data.</div>
+          <div class="card-meta"><span class="meta-tag">UNICEF</span><span class="meta-tag">14 Vaccines</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/Vac_Unicef_ASEAN_Dashboard.html">View dashboard →</a></div>
+        </div>
+
+        <div class="card">
+          <img src="images/BKK_Airbnb_2024.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🏙️</div><span class="card-badge">Looker Studio</span></div>
+          <div class="card-title">Bangkok Airbnb Market Dashboard</div>
+          <div class="card-desc">Room type distribution, availability, host listings, and price by neighborhood. Dataset: 23,651 observations. Source: Inside Airbnb.</div>
+          <div class="card-meta"><span class="meta-tag">23,651 Records</span><span class="meta-tag">Bangkok</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/Bangkok_Airbnb_Dashboard.html">View dashboard →</a></div>
+        </div>
+
+        <div class="card">
+          <img src="images/WDI_ASEAN_2024.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🌐</div><span class="card-badge">Looker Studio</span></div>
+          <div class="card-title">WDI Statistics ASEAN Dashboard</div>
+          <div class="card-desc">26 World Bank development indicators across ASEAN countries with trend analysis from 1960 to present. Source: World Bank WDI.</div>
+          <div class="card-meta"><span class="meta-tag">World Bank</span><span class="meta-tag">26 Indicators</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/WDI_ASEAN_Dashboard.html">View dashboard →</a></div>
+        </div>
+
+        <div class="card">
+          <img src="images/World_Malaria_2023.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🦟</div><span class="card-badge">Tableau</span></div>
+          <div class="card-title">World Malaria 2023 Dashboard</div>
+          <div class="card-desc">Global malaria cases and deaths from 2000–2023 using WHO data, with interactive maps and trend analysis.</div>
+          <div class="card-meta"><span class="meta-tag">WHO</span><span class="meta-tag">2000–2023</span></div>
+          <div class="card-actions"><a class="card-btn" href="https://public.tableau.com/views/Malaria_Dashboard/Malaria?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">Open in Tableau ↗</a></div>
+        </div>
+      </div>
+      </div><!-- /tab-dashboard -->
+
+      <!-- ── Data Projects tab ──────────────────────────────── -->
+      <div id="tab-data" class="tab-panel">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+        <button class="filter-btn" onclick="setFilter(this,'ml')">Machine Learning</button>
+        <button class="filter-btn" onclick="setFilter(this,'viz')">Visualisation</button>
+        <button class="filter-btn" onclick="setFilter(this,'health')">Public Health</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="card" data-cat="ml">
+          <img src="images/dm.jpg" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🧠</div><span class="card-badge">R</span></div>
+          <div class="card-title">Diabetes Classification Using Random Forest</div>
+          <div class="card-desc">Classification of diabetes using random forest in R. Explores the interplay between lifestyle factors and diabetes risk, with feature importance analysis.</div>
+          <div class="card-meta"><span class="meta-tag">Random Forest</span><span class="meta-tag">ML</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/dm_project.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="viz">
+          <img src="images/Airbnb_bkk.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🏙️</div><span class="card-badge">R</span></div>
+          <div class="card-title">Airbnb Bangkok Market Analysis</div>
+          <div class="card-desc">Data cleaning and analysis of 23,651 Bangkok Airbnb listings. Explores room types, short vs long-term rentals, hosts, and neighborhood pricing.</div>
+          <div class="card-meta"><span class="meta-tag">ggplot2</span><span class="meta-tag">23,651 Records</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/airbnb_bkk.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="ml health">
+          <img src="images/mh_risk.jpg" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🤰</div><span class="card-badge">R</span></div>
+          <div class="card-title">Maternal Health Risk Classification</div>
+          <div class="card-desc">Classification of maternal health risk using random forest and logistic regression — a critical public health challenge in low-resource settings.</div>
+          <div class="card-meta"><span class="meta-tag">Random Forest</span><span class="meta-tag">Logistic Regression</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/mh_risk.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="ml health">
+          <img src="images/hd_ds.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">❤️</div><span class="card-badge">R</span></div>
+          <div class="card-title">Heart Disease Classification</div>
+          <div class="card-desc">Logistic regression model to identify predictors of heart disease, using stepwise, forward, and backward variable selection. Evaluated via confusion matrix.</div>
+          <div class="card-meta"><span class="meta-tag">Logistic Regression</span><span class="meta-tag">Classification</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/hd_ds.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="health viz">
+          <img src="images/COVID_19_Impact.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🏥</div><span class="card-badge">R</span></div>
+          <div class="card-title">COVID-19 Impact on U.S. Hospitals</div>
+          <div class="card-desc">Exploration of inpatient and ICU utilization during the pandemic. HHS dataset — 1,045,406 observations, 128 variables.</div>
+          <div class="card-meta"><span class="meta-tag">1M+ Records</span><span class="meta-tag">HHS Data</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/covid_19_impact_US_hospitals.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="health viz">
+          <img src="images/Asean_Vacc.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">💉</div><span class="card-badge">Python</span></div>
+          <div class="card-title">ASEAN Vaccine Coverage Trends</div>
+          <div class="card-desc">Visualization of 14 vaccine coverage types across 10 ASEAN countries (2000–2023). Data reshaped with pandas and plotted with Seaborn.</div>
+          <div class="card-meta"><span class="meta-tag">Seaborn</span><span class="meta-tag">UNICEF</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/asean_vaccine_coverage.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="health viz">
+          <img src="images/Health_Stat_WHO_May2024.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">📊</div><span class="card-badge">R</span></div>
+          <div class="card-title">WHO Health Statistics: ASEAN &amp; Myanmar</div>
+          <div class="card-desc">Analysis of four WHO health statistics datasets, comparing ASEAN health indicators using custom functions.</div>
+          <div class="card-meta"><span class="meta-tag">WHO Data</span><span class="meta-tag">ASEAN</span></div>
+          <div class="card-actions"><a class="card-btn" href="html/who_stat_asean_mmr.html">View project →</a></div>
+        </div>
+
+        <div class="card" data-cat="viz">
+          <img src="images/flight_duration.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">✈️</div><span class="card-badge">R</span></div>
+          <div class="card-title">Flight Duration Trends Analysis</div>
+          <div class="card-desc">Analysis of flight data to uncover duration patterns and global air travel efficiency. Hosted on DataCamp DataLab.</div>
+          <div class="card-meta"><span class="meta-tag">DataCamp</span><span class="meta-tag">EDA</span></div>
+          <div class="card-actions"><a class="card-btn" href="https://www.datacamp.com/datalab/w/4d771fe4-2eb6-48cb-8449-5513520c9c77/edit#526d1406-8b28-4310-96d7-cd9d299b28bc" target="_blank" rel="noopener noreferrer">Open on DataCamp ↗</a></div>
+        </div>
+
+        <div class="card" data-cat="viz">
+          <img src="images/nobel.png" alt="" class="card-thumb" onerror="this.remove()" />
+          <div class="card-header"><div class="card-icon">🏆</div><span class="card-badge">R · SQL</span></div>
+          <div class="card-title">Nobel Prize Winners Analysis</div>
+          <div class="card-desc">Using R and SQL to analyze Nobel laureates' achievements and demographic patterns across decades. Hosted on DataCamp DataLab.</div>
+          <div class="card-meta"><span class="meta-tag">SQL</span><span class="meta-tag">DataCamp</span></div>
+          <div class="card-actions"><a class="card-btn" href="https://www.datacamp.com/datalab/w/c7e454b0-2305-43cf-8067-bed62faf35a7/edit" target="_blank" rel="noopener noreferrer">Open on DataCamp ↗</a></div>
+        </div>
+      </div>
+      </div><!-- /tab-data -->
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© Aung Thura Htoo · Public Health Researcher</span>
+    <span>
+      <a href="mailto:thurahtoo.ath2010@gmail.com">Contact</a>
+      <a href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/AungThuraHtoo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </span>
   </div>
-</div>
+</footer>
 
-
-<!-- ============================================================
-     JAVASCRIPT — navigation, modals, filters, search
-============================================================ -->
 <script>
   // ============================================================
-  // PAGE NAVIGATION
-  // Shows the target page and marks the clicked nav link active.
+  // PAGE NAVIGATION (uses #hash so the browser Back button works)
+  //   #about          → About Me
+  //   #projects       → Projects page, Dashboards tab
+  //   #dashboard      → Projects page, Dashboards tab
+  //   #data-projects  → Projects page, Data Projects tab
   // ============================================================
-  function showPage(id, btn) {
-    // Hide all pages
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    // Remove active from all nav links
-    document.querySelectorAll('.nav-link').forEach(l => {
-      l.classList.remove('active');
-      l.removeAttribute('aria-current');
+  const PAGES = ['home', 'about', 'projects'];
+
+  function showPage(hash) {
+    let id = hash, tab = 'dashboard';
+    if (hash === 'dashboard')     { id = 'projects'; tab = 'dashboard'; }
+    if (hash === 'data-projects') { id = 'projects'; tab = 'data'; }
+    if (!PAGES.includes(id)) id = 'home';
+
+    document.querySelectorAll('.page').forEach(p => { p.hidden = p.id !== 'page-' + id; });
+    document.querySelectorAll('.tab-panel').forEach(p => { p.hidden = p.id !== 'tab-' + tab; });
+    document.querySelectorAll('.tab').forEach(t => {
+      const on = t.dataset.tab === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on);
     });
-
-    // Show target page
-    document.getElementById('page-' + id).classList.add('active');
-
-    // Mark clicked nav button as active
-    if (btn) {
-      btn.classList.add('active');
-      btn.setAttribute('aria-current', 'page');
-    } else {
-      // Fallback: find nav button by its onclick content
-      document.querySelectorAll('.nav-link').forEach(l => {
-        if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'" + id + "'")) {
-          l.classList.add('active');
-          l.setAttribute('aria-current', 'page');
-        }
-      });
-    }
-
-    // Close sidebar on mobile after navigation
-    document.getElementById('sidebar').classList.remove('open');
+    document.querySelectorAll('.nav a').forEach(a => {
+      const on = a.dataset.page === id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
   }
+  window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+  showPage(location.hash.slice(1));
 
   // ============================================================
-  // MOBILE SIDEBAR TOGGLE
-  // ============================================================
-  function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-  }
-
-  // ============================================================
-  // MODAL SYSTEM
-  // Each modal ID maps to a content definition object.
-  // Some cards use openModal() → internal modal
-  // Others use direct <a href> → external URL (see HTML above)
-  // ============================================================
-
-  /** Content registry for all internal modals */
-  const modals = {
-
-    // ── Research modals ───────────────────────────────────────
-    paper_his: {
-      tag: 'Research · Health Informatics',
-      title: 'Health Information Systems in Border & Crisis Settings',
-      body: `
-        <p>This ongoing research draws from firsthand experience as <strong>HIS Technical Consultant at Mae Tao Clinic</strong>
-           and as a Public Health Practitioner in IDP camps and border areas of Myanmar (2020–2022).</p>
-        <h3>Focus Areas</h3>
-        <ul>
-          <li>Implementing and improving HIS in resource-constrained environments</li>
-          <li>Data quality improvement strategies in crisis settings</li>
-          <li>Telemedicine and teleconsultation infrastructure for displaced populations</li>
-          <li>Digital health interventions for border health clinics</li>
-        </ul>
-        <h3>Background</h3>
-        <p>Mae Tao Clinic serves tens of thousands of migrant and displaced patients on the Thai-Myanmar border.
-           As Technical Consultant, this work focuses on bridging clinical data needs with practical HIS design
-           under real-world constraints common to humanitarian health settings.</p>`,
-      footer: `
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/aungthurahtoo" target="_blank" rel="noopener noreferrer">↗ Connect on LinkedIn</a>
-        <button class="btn btn-ghost" onclick="closeModal()">Close</button>`
-    }
-
-  };
-
-  // ── Open a modal by ID ──────────────────────────────────────
-  function openModal(id) {
-    const def = modals[id];
-    if (!def) return;
-
-    document.getElementById('modal-tag').textContent   = def.tag;
-    document.getElementById('modal-title').textContent = def.title;
-    document.getElementById('modal-body').innerHTML    = def.body;
-    document.getElementById('modal-footer').innerHTML  = def.footer;
-
-    const overlay = document.getElementById('modal-overlay');
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden'; // prevent background scroll
-  }
-
-  // ── Close modal ─────────────────────────────────────────────
-  function closeModal() {
-    document.getElementById('modal-overlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  // Close modal when clicking outside the modal box
-  function closeModalOnBackdrop(event) {
-    if (event.target === document.getElementById('modal-overlay')) {
-      closeModal();
-    }
-  }
-
-  // Close modal on Escape key
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeModal();
-  });
-
-  // ============================================================
-  // FILTER BUTTONS (Data Projects page)
-  // Hides cards that don't match the selected category.
+  // FILTER BUTTONS (Data Projects)
   // ============================================================
   function setFilter(btn, cat) {
-    // Update button states
     btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
-    // Show/hide cards based on data-cat attribute
     document.querySelectorAll('#page-projects .card').forEach(card => {
-      const cardCat = card.dataset.cat || 'all';
-      card.style.display = (cat === 'all' || cardCat === cat) ? '' : 'none';
+      const cats = (card.dataset.cat || '').split(' ');
+      card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
     });
   }
 
   // ============================================================
   // RESEARCH SEARCH
-  // Simple keyword filter on research card text and data-keywords.
   // ============================================================
   function filterResearch(query) {
     const q = query.toLowerCase().trim();
     document.querySelectorAll('#research-grid .card').forEach(card => {
-      const text    = card.textContent.toLowerCase();
-      const kw      = (card.dataset.keywords || '').toLowerCase();
-      const visible = !q || text.includes(q) || kw.includes(q);
-      card.style.display = visible ? '' : 'none';
+      const text = card.textContent.toLowerCase();
+      const kw   = (card.dataset.keywords || '').toLowerCase();
+      card.style.display = (!q || text.includes(q) || kw.includes(q)) ? '' : 'none';
     });
   }
 </script>
@@ -2273,10 +651,7 @@
 <!-- ============================================================
      ORCID PUBLICATIONS LOADER
      Pulls works from the ORCID public API (no key needed) and
-     renders them as cards in #research-grid.
-     - Cards marked data-manual="true" (e.g. "In Progress") are kept.
-     - Cards marked data-fallback="true" are shown only if ORCID
-       can't be reached and nothing is cached.
+     renders them as cards in #research-grid on the home page.
 ============================================================ -->
 <script>
 (function () {
@@ -2285,33 +660,24 @@
   const CACHE_KEY = 'orcid-works-' + ORCID_ID;
   const CACHE_TTL = 1000 * 60 * 60 * 12; // 12 hours
 
-  /* ---- Helpers --------------------------------------------- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
   const val = o => (o && typeof o === 'object' && 'value' in o) ? o.value : (o ?? '');
-
-  const prettyType = t => (t || 'work').toLowerCase().replace(/-/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase());
+  const prettyType = t => (t || 'work').toLowerCase().replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
   async function getJSON(url) {
     const res = await fetch(url, { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error('ORCID request failed: ' + res.status);
     return res.json();
   }
-
   function setStatus(html) {
     const el = document.getElementById('orcid-status');
     if (el) el.innerHTML = html;
   }
 
-  /* ---- Fetch & normalise ----------------------------------- */
   async function fetchWorks() {
     const summary = await getJSON(API + '/works');
-    const groups  = summary.group || [];
-
-    // One summary per group (ORCID groups duplicates of the same work)
-    const items = groups.map(g => {
+    const items = (summary.group || []).map(g => {
       const s   = (g['work-summary'] || [])[0] || {};
       const ids = (s['external-ids'] || {})['external-id'] || [];
       const doi = ids.find(i => (i['external-id-type'] || '').toLowerCase() === 'doi');
@@ -2324,14 +690,12 @@
         year:    val(d.year),
         month:   val(d.month),
         doi:     doi ? val(doi['external-id-value']) : '',
-        url:     doi ? (val(doi['external-id-url']) || 'https://doi.org/' + val(doi['external-id-value']))
-                     : val(s.url),
+        url:     doi ? (val(doi['external-id-url']) || 'https://doi.org/' + val(doi['external-id-value'])) : val(s.url),
         authors: [],
         abstract: ''
       };
     });
 
-    // Bulk-fetch full records for authors + short description (max 100 per call)
     const codes = items.map(i => i.putCode).filter(Boolean);
     for (let i = 0; i < codes.length; i += 100) {
       try {
@@ -2339,35 +703,26 @@
         (bulk.bulk || []).forEach(b => {
           const w = b.work; if (!w) return;
           const item = items.find(x => x.putCode === w['put-code']); if (!item) return;
-          item.authors  = ((w.contributors || {}).contributor || [])
-                            .map(c => val(c['credit-name'])).filter(Boolean);
+          item.authors  = ((w.contributors || {}).contributor || []).map(c => val(c['credit-name'])).filter(Boolean);
           item.abstract = w['short-description'] || '';
           if (!item.url) item.url = val(w.url);
         });
-      } catch (e) { /* details are optional — summaries still render */ }
+      } catch (e) { /* details are optional */ }
     }
-
-    // Newest first
     items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.month || 0) - (a.month || 0));
     return items;
   }
 
-  /* ---- Render ---------------------------------------------- */
   function cardHTML(w) {
-    const authors = w.authors.length > 6
-      ? w.authors.slice(0, 6).join(', ') + ' et al.'
-      : w.authors.join(', ');
-    const desc = w.abstract
-      ? (w.abstract.length > 260 ? w.abstract.slice(0, 260).trim() + '…' : w.abstract)
-      : '';
+    const authors = w.authors.length > 6 ? w.authors.slice(0, 6).join(', ') + ' et al.' : w.authors.join(', ');
+    const desc = w.abstract ? (w.abstract.length > 260 ? w.abstract.slice(0, 260).trim() + '…' : w.abstract) : '';
     const link = w.url || ('https://orcid.org/' + ORCID_ID);
     const keywords = [w.title, w.journal, w.type, w.year, w.doi, authors].join(' ');
-
     return `
       <div class="card" data-source="orcid" data-keywords="${esc(keywords)}">
         <div class="card-header">
-          <div class="card-icon icon-green">📄</div>
-          <span class="card-badge badge-live">${esc(w.year || 'Published')}</span>
+          <div class="card-icon">📄</div>
+          <span class="card-badge">${esc(w.year || 'Published')}</span>
         </div>
         <div class="card-title">${esc(w.title || 'Untitled work')}</div>
         ${w.journal ? `<div class="card-journal">${esc(w.journal)}</div>` : ''}
@@ -2378,22 +733,15 @@
           ${w.doi ? `<span class="meta-tag">DOI: ${esc(w.doi)}</span>` : ''}
         </div>
         <div class="card-actions">
-          <a class="card-btn primary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">
-            ↗ ${w.doi ? 'Read Paper' : 'View Work'}
-          </a>
+          <a class="card-btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${w.doi ? 'Read paper' : 'View work'} ↗</a>
         </div>
       </div>`;
   }
 
   function render(works) {
     const grid = document.getElementById('research-grid');
-    if (!grid) return;
-
-    // If ORCID has no works yet, keep the fallback card visible
-    if (!works.length) return;
-
+    if (!grid || !works.length) return;  // keep fallback card if ORCID is empty
     grid.querySelectorAll('[data-source="orcid"], [data-fallback="true"]').forEach(c => c.remove());
-    // ORCID works first, then manual cards (e.g. "In Progress")
     grid.insertAdjacentHTML('afterbegin', works.map(cardHTML).join(''));
 
     const count = document.getElementById('stat-publications');
@@ -2401,29 +749,18 @@
     const label = document.getElementById('stat-publications-label');
     if (label) label.textContent = works.length === 1 ? 'Publication' : 'Publications';
 
-    // Re-apply any search text already typed
-    const search = document.querySelector('#page-research .search-input');
+    const search = document.querySelector('#research .search-input');
     if (search && search.value) filterResearch(search.value);
   }
 
-  /* ---- Cache (optional, fails silently) -------------------- */
-  function readCache() {
-    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; }
-  }
-  function writeCache(works) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), works })); } catch (e) {}
-  }
+  function readCache()  { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } }
+  function writeCache(works) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), works })); } catch (e) {} }
 
-  /* ---- Run ------------------------------------------------- */
   async function init() {
     const profile = `<a href="https://orcid.org/${ORCID_ID}" target="_blank" rel="noopener noreferrer">ORCID ${ORCID_ID}</a>`;
     const cached = readCache();
-
     if (cached && cached.works) render(cached.works);
-    if (cached && Date.now() - cached.t < CACHE_TTL) {
-      setStatus(`Synced from ${profile}`);
-      return;
-    }
+    if (cached && Date.now() - cached.t < CACHE_TTL) { setStatus(`Synced from ${profile}`); return; }
 
     setStatus(`<span class="orcid-spinner"></span> Loading publications from ${profile}…`);
     try {
@@ -2442,24 +779,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
-</script>
-
-
-<script>
-  /* Zürich layout: show the slim bar on inner pages, highlight the current page, start at the top */
-  (function () {
-    var original = window.showPage;
-    if (typeof original !== 'function') return;
-    window.showPage = function (id, btn) {
-      original(id, btn);
-      document.body.classList.toggle('zr-home', id === 'home');
-      document.querySelectorAll('.zr-bar-links [data-page]').forEach(function (b) {
-        b.classList.toggle('active', b.dataset.page === id);
-      });
-      window.scrollTo(0, 0);
-    };
-    document.body.classList.add('zr-home');
-  })();
 </script>
 </body>
 </html>
